@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+﻿import { Link } from "react-router-dom";
 import {
   HeartPulse,
   ArrowLeft,
@@ -12,7 +12,7 @@ import {
 import heroImg from "../../assets/images/hero.jpg";
 
 const stats = [
-  { icon: Users, title: "٣ أدوار", text: "مريض · مرافق · طبيب", tone: "red" },
+  { icon: Users, title: "دوران", text: "مريض · مرافق", tone: "red" },
   {
     icon: CalendarDays,
     title: "مساحة واحدة",
@@ -111,3 +111,4 @@ export default function Hero() {
     </section>
   );
 }
+

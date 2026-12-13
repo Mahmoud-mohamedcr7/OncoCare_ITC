@@ -9,8 +9,9 @@ export default function Symptoms() {
   const [sel, setSel] = useState([]);
   const [sev, setSev] = useState("خفيف");
   const [text, setText] = useState("");
+  const [error, setError] = useState("");
   const toggle = (x) => setSel(sel.includes(x) ? sel.filter((y) => y !== x) : [...sel, x]);
-  const save = (e) => { e.preventDefault(); s.addNote({ feel, sev, syms: sel.join("، ") || "—", text: text.trim() || "—" }); setSel([]); setText(""); };
+  const save = (e) => { e.preventDefault(); if (text.length > 1000 || !["جيد", "عادي", "قلق", "متعب"].includes(feel) || !["خفيف", "متوسط", "شديد"].includes(sev) || !sel.every(x => symptomOpts.includes(x))) return setError("راجع بيانات الأعراض والملاحظة (1000 حرف بحد أقصى)."); setError(""); s.addNote({ feel, sev, syms: sel.join("، ") || "—", text: text.trim() || "—" }); setSel([]); setText(""); };
   return (
     <div className="row g-3">
       <div className="col-lg-6">
@@ -21,8 +22,9 @@ export default function Symptoms() {
               <div className="d-flex flex-wrap gap-2">{symptomOpts.map((x) => <label key={x} className="border rounded-2 px-3 py-1 d-flex gap-2 align-items-center"><input type="checkbox" className="form-check-input m-0" checked={sel.includes(x)} onChange={() => toggle(x)} />{x}</label>)}</div>
             </fieldset>
             <div><label className="fw-semibold small">شدة الأعراض كما وصفها المريض</label><select className="form-select py-2" value={sev} onChange={(e) => setSev(e.target.value)}>{["خفيف", "متوسط", "شديد"].map((x) => <option key={x}>{x}</option>)}</select></div>
-            <div><label className="fw-semibold small">ملاحظة إضافية</label><textarea className="form-control" rows={4} value={text} onChange={(e) => setText(e.target.value)} placeholder="متى بدأ العرض؟ ما الذي لاحظته؟" /></div>
+            <div><label className="fw-semibold small">ملاحظة إضافية</label><textarea className="form-control" rows={4} maxLength={1000} value={text} onChange={(e) => {setText(e.target.value); setError("");}} placeholder="متى بدأ العرض؟ ما الذي لاحظته؟" /></div>
             <Note t="gray" n="person">سيُسجل الفاعل: <b>{me.name}</b> — بالنيابة عن {pt.name}</Note>
+            <div className="text-danger small" role="alert">{error}</div>
             <button className="btn btn-red py-2" type="submit"><Icon n="check2" /> حفظ الملاحظة المشتركة</button>
           </form>
         </Card>

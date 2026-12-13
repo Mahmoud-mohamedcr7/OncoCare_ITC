@@ -121,6 +121,7 @@ app.post("/api/chat", async (req, res) => {
       });
     }
 
+    if ((req.body.previous != null && (typeof req.body.previous !== "string" || req.body.previous.length > 2000)) || (req.body.review !== undefined && typeof req.body.review !== "boolean")) return res.status(400).json({error:"Invalid chat context"});
     const result = await require("./knowledge/assistant").answerQuestion(message,{review:process.env.ONCOCARE_REVIEW === "1" && req.body.review === true,previous:req.body.previous});
     return res.json({...result, message: result.status === "needs_medical_review" ? "Medical AI chat is in development and is not available for patient use." : "Educational definitions only; consult your clinician for personal questions."});
   } catch (error) {
@@ -148,7 +149,11 @@ app.post(
         `[analyze-report] type=${req.file.mimetype}, size=${req.file.size}`
       );
 
-      const imageBase64 = req.file.buffer.toString("base64");
+      const bytes = req.file.buffer;
+      const png = bytes.length >= 24 && bytes.subarray(0,8).equals(Buffer.from([137,80,78,71,13,10,26,10])) && bytes.toString("ascii",12,16) === "IHDR";
+      const jpeg = bytes.length >= 4 && bytes[0] === 255 && bytes[1] === 216 && bytes[2] === 255 && bytes[bytes.length-2] === 255 && bytes[bytes.length-1] === 217;
+      if (!(req.file.mimetype === "image/png" ? png : jpeg)) return res.status(400).json({error:"Invalid image signature"});
+      const imageBase64 = bytes.toString("base64");
 
       const prompt = `
 You are an OCR assistant extracting text from a medical report image.

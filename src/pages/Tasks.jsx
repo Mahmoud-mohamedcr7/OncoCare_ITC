@@ -5,15 +5,17 @@ import { useCare } from "../context/CareContext.jsx";
 export default function Tasks() {
   const s = useCare();
   const [t, setT] = useState("");
+  const [error, setError] = useState("");
   return (
     <div className="row g-3">
       <div className="col-lg-6">
         <Card icon="list-check" title="قائمة مهامي الشخصية" sub="هذه المهام تخصك كمرافقة ولا تُرسل للطبيب تلقائياً.">
           <label className="fw-semibold small">مهمة جديدة</label>
-          <form className="d-flex gap-2 mb-3" onSubmit={(e) => { e.preventDefault(); if (t.trim()) { s.addTask(t.trim()); setT(""); } }}>
-            <input className="form-control py-2" value={t} onChange={(e) => setT(e.target.value)} placeholder="مثال: تجهيز ملف التحاليل للموعد" />
+          <form noValidate className="d-flex gap-2 mb-3" onSubmit={(e) => { e.preventDefault(); if (!t.trim() || t.trim().length > 200) return setError("أدخل مهمة من 1 إلى 200 حرف."); if (t.trim()) { s.addTask(t.trim()); setT(""); setError(""); } }}>
+            <input className="form-control py-2" required maxLength={200} value={t} aria-invalid={Boolean(error)} aria-describedby="task-error" style={error ? {borderColor:"#dc3545"} : undefined} onChange={(e) => {setT(e.target.value); setError("");}} placeholder="مثال: تجهيز ملف التحاليل للموعد" />
             <button className="btn btn-red px-4" type="submit"><Icon n="plus-lg" /> إضافة</button>
           </form>
+          <div id="task-error" className="text-danger small" aria-live="polite">{error}</div>
           {s.tasks.map((k) => (
             <div key={k.id} className="d-flex gap-3 align-items-center py-3 border-top">
               <input type="checkbox" className="form-check-input m-0 fs-5" checked={k.done} onChange={() => s.toggleTask(k.id)} aria-label={k.title} />

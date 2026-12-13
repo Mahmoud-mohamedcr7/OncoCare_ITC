@@ -1890,3 +1890,6 @@ a {
         grid-template-columns: 1fr;
     }
 }
+/* Validation feedback only */
+.auth-form input[aria-invalid="true"], .auth-form select[aria-invalid="true"] { border-color: #dc3545; outline: 1px solid #dc3545; }
+.auth-form .err:not(:empty) { display: block; color: #b42318; }

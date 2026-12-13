@@ -9,9 +9,13 @@
     "preview": "vite preview",
     "dev:frontend": "cross-env VITE_ONCOCARE_REVIEW=1 vite --port 5173 --strictPort",
     "dev:backend": "cross-env ONCOCARE_REVIEW=1 npm --prefix ai-backend start",
-    "dev:all": "concurrently --kill-others-on-fail npm:dev:backend npm:dev:frontend",
+    "dev:all": "concurrently --kill-others-on-fail npm:dev:backend npm:dev:frontend npm:dev:home",
     "setup": "npm ci && npm --prefix ai-backend ci",
-    "test:ai": "npm --prefix ai-backend test"
+    "test:ai": "npm --prefix ai-backend test",
+    "setup:all": "npm ci && npm --prefix ai-backend ci && npm --prefix frontend ci && npm --prefix final-project-react-app-aliaa ci",
+    "build:all": "npm run build && npm --prefix frontend run build",
+    "dev:home": "npm --prefix frontend run dev -- --port 5174 --strictPort",
+    "dev:facilities": "npm --prefix final-project-react-app-aliaa run dev -- --port 5175 --strictPort"
   },
   "dependencies": {
     "bootstrap": "^5.3.3",

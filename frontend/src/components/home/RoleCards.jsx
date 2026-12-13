@@ -1,10 +1,9 @@
-import { Link } from "react-router-dom";
-import { HeartPulse, HeartHandshake, Stethoscope, ArrowLeft } from "lucide-react";
+﻿import { Link } from "react-router-dom";
+import { HeartPulse, HeartHandshake, Building2, ArrowLeft } from "lucide-react";
 
 const roles = [
   { key: "patient", icon: HeartPulse, tone: "red", title: "المريض", text: "تابع مواعيدك وأدويتك وسجلاتك في مساحة منظمة." },
   { key: "companion", icon: HeartHandshake, tone: "amber", title: "المرافق", text: "نسّق الرعاية اليومية وابقَ على اطلاع بموافقة المريض." },
-  { key: "doctor", icon: Stethoscope, tone: "blue", title: "الطبيب", text: "راجع معلومات يشاركها المريض وتواصل مع فريق الرعاية." },
 ];
 
 export default function RoleCards() {

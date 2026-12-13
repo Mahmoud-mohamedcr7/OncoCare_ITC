@@ -1,4 +1,4 @@
-import {
+﻿import {
   ArrowLeft,
   ClipboardList,
   Pill,
@@ -46,7 +46,7 @@ const features = [
   {
     icon: Users,
     title: "تنسيق الرعاية",
-    text: "مساحة مشتركة للمريض والمرافق والطبيب وفق الصلاحيات.",
+    text: "مساحة مشتركة للمريض والمرافق في النموذج التجريبي.",
     tone: "blue",
   },
   {
@@ -108,3 +108,4 @@ export default function Features() {
     </section>
   );
 }
+

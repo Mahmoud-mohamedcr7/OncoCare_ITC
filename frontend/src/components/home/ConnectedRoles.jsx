@@ -1,4 +1,4 @@
-import { HeartPulse, Stethoscope, HeartHandshake, ArrowLeft } from "lucide-react";
+﻿import { HeartPulse, Building2, HeartHandshake, ArrowLeft } from "lucide-react";
 
 export default function ConnectedRoles() {
   return (
@@ -40,7 +40,7 @@ export default function ConnectedRoles() {
             </div>
 
             <div className="d-node bl">
-              <span className="d-icon blue"><Stethoscope size={16} /></span> الطبيب
+              
             </div>
             <div className="d-node br">
               <span className="d-icon amber"><HeartHandshake size={16} /></span> المرافق
