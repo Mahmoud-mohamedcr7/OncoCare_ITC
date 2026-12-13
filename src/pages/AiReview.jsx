@@ -1,9 +1,8 @@
-import { useState } from "react";
-import { Icon, Card, Note, Checks, Btn } from "../components/ui";
+﻿import { useState, useRef, useEffect } from "react";
+import { Icon, Card, Note, Checks } from "../components/ui";
 import { useCare } from "../context/CareContext.jsx";
-
-const API_URL = "http://localhost:5000";
-
+import "./AiReview.css";
+const API_URL = import.meta.env.VITE_AI_API_URL || "";
 export default function AiReview() {
   const s = useCare();
 
@@ -12,7 +11,15 @@ export default function AiReview() {
   const [loading, setLoading] = useState(false);
   const [result, setResult] = useState("");
   const [error, setError] = useState("");
-  const [demo, setDemo] = useState("");
+  const [draft, setDraft] = useState("");
+  const [messages, setMessages] = useState([]);
+  const [asking, setAsking] = useState(false);
+  const [sentFile, setSentFile] = useState("");
+  const [reportPosition, setReportPosition] = useState(0);
+  const [preview, setPreview] = useState("");
+  useEffect(() => { if (!file) { setPreview(""); return; } const url = URL.createObjectURL(file); setPreview(url); return () => URL.revokeObjectURL(url); }, [file]);
+  const picker = useRef(null);
+  const feed = useRef(null);
 
   // Educational report states
   const [reviewed, setReviewed] = useState(false);
@@ -20,17 +27,9 @@ export default function AiReview() {
   const [report, setReport] = useState(null);
   const [explainError, setExplainError] = useState("");
   const [showDetails, setShowDetails] = useState(false);
-  const [showRaw, setShowRaw] = useState(true);
+  const [showRaw, setShowRaw] = useState(false);
 
-  const busy = loading || explaining;
-
-  const demos = {
-    read: "تعذرت قراءة الملف: الصورة غير واضحة. أعيدي التصوير بإضاءة أفضل.",
-    type: "نوع الملف غير مدعوم. استخدمي صورة JPG أو PNG.",
-    down: "الخدمة غير متوفرة الآن. حاولي لاحقاً أو اسألي الطبيب مباشرة.",
-  };
-
-  const steps = ["١ · رفع", "٢ · قراءة", "٣ · نتيجة"];
+  const busy = loading || explaining || asking;
 
   // Reset previous report information
   const resetReport = () => {
@@ -39,7 +38,7 @@ export default function AiReview() {
     setReviewed(false);
     setExplainError("");
     setShowDetails(false);
-    setShowRaw(true);
+    setShowRaw(false);
   };
 
   // Select and validate report image
@@ -47,6 +46,7 @@ export default function AiReview() {
     const selectedFile = e.target.files?.[0];
 
     resetReport();
+    setSentFile("");
     setError("");
     setStep(1);
 
@@ -57,7 +57,7 @@ export default function AiReview() {
 
     if (!["image/jpeg", "image/png"].includes(selectedFile.type)) {
       setFile(null);
-      setError("نوع الملف غير مدعوم. اختاري صورة JPG أو PNG.");
+      setError("نوع الملف غير مدعوم. اختار صورة JPG أو PNG.");
       e.target.value = "";
       return;
     }
@@ -75,13 +75,15 @@ export default function AiReview() {
   // Extract text using the existing OCR endpoint
   const start = async () => {
     if (!file) {
-      s.toast("اختاري صورة تقرير أولاً.");
+      s.toast("اختار صورة تقرير أولاً.");
       return;
     }
 
     if (busy) return;
 
     resetReport();
+    setSentFile(file.name);
+    setReportPosition(messages.length);
     setLoading(true);
     setError("");
     setStep(2);
@@ -117,6 +119,7 @@ export default function AiReview() {
 
       setResult(data.extractedText);
       setStep(3);
+      await explainReport(data.extractedText);
     } catch (err) {
       setError(
         err.message || "حدث خطأ أثناء قراءة التقرير."
@@ -128,8 +131,8 @@ export default function AiReview() {
   };
 
   // Request structured educational report
-  const explainReport = async () => {
-    if (busy || !result.trim() || !reviewed) {
+  const explainReport = async (text = result) => {
+    if (typeof text !== "string" || !text.trim()) {
       return;
     }
 
@@ -147,7 +150,7 @@ export default function AiReview() {
             "Content-Type": "application/json",
           },
           body: JSON.stringify({
-            extractedText: result,
+            extractedText: text,
           }),
         }
       );
@@ -193,101 +196,31 @@ export default function AiReview() {
       ? report.questionsForDoctor
       : [];
 
+  useEffect(() => { if (feed.current) feed.current.scrollTop = feed.current.scrollHeight; }, [messages, loading, explaining, asking, result, report, error, sentFile]);
+  const newChat = () => { if (busy) return; resetReport(); setMessages([]); setDraft(""); setFile(null); setSentFile(""); setError(""); setStep(1); if (picker.current) picker.current.value = ""; };
+  const reviewEnabled = import.meta.env.DEV && import.meta.env.VITE_ONCOCARE_REVIEW === "1";
+  const send = async (e) => {
+    e.preventDefault(); if (busy) return;
+    if (file && !sentFile) { if (draft.trim()) { setError("أرسل الصورة أولاً دون سؤال، ثم اكتب سؤالك بعد مراجعتها."); return; } await start(); return; }
+    const question = draft.trim(); if (!question) return;
+    setDraft(""); setError(""); setMessages(m => [...m, {role:"user", text:question}]); setAsking(true);
+    const wait = new Promise(resolve => setTimeout(resolve, 5000));
+    try {
+      const response = await fetch(`${API_URL}/api/chat`, {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({message:question,review:reviewEnabled,previous:messages.filter(m=>m.role==="user").at(-1)?.text})});
+      const data = await response.json(); if (!response.ok) throw new Error("تعذر الاتصال بالمساعد.");
+      const text = ["educational_only", "site_help", "medical_review_draft"].includes(data.status) && typeof data.answer === "string" ? data.answer : data.status === "needs_medical_review" ? "الشرح الطبي في انتظار المراجعة الطبية. لا يتم عرض محتوى غير معتمد." : "لا يتوفر شرح تعليمي معتمد لهذا السؤال. يمكنك سؤال الطبيب أو كتابة اسم مصطلح طبي محدد.";
+      await wait;
+      setMessages(m => [...m, {role:"assistant", text, synthetic:data.status === "medical_review_draft", sources:data.sources, source:data.status === "site_help" ? data.source?.title : data.status === "educational_only" ? data.terms?.[0]?.source?.title : null}]);
+    } catch { await wait; setMessages(m => [...m, {role:"assistant", text:"تعذر الاتصال بالمساعد. حاول مرة أخرى."}]); } finally { setAsking(false); }
+  };
   return (
-    <div className="row g-3">
-      <div className="col-lg-6">
-        <Card
-          icon="stars"
-          title="مسار مراجعة التقرير"
-          sub="رفع ← قراءة النص ← ملخص قابل للمراجعة"
-        >
-          {/* Progress steps */}
-          <div className="row g-2 mb-3">
-            {steps.map((t, i) => (
-              <div key={t} className="col-4">
-                <div
-                  className={`step ${
-                    step >= i + 1 ? "on" : ""
-                  }`}
-                >
-                  {t}
-                </div>
-              </div>
-            ))}
-          </div>
-
-          {/* Demo-only notice */}
-          <div className="mb-3">
-            <Note t="amber" n="exclamation-circle">
-              نسخة تجريبية للتطوير فقط.
-              استخدمي تقارير وهمية ولا ترفعي
-              بيانات مرضى حقيقية.
-            </Note>
-          </div>
-
-          {/* Upload report */}
-          <label className="dz mb-3">
-            <input
-              type="file"
-              accept=".jpg,.jpeg,.png"
-              hidden
-              onChange={handleFileChange}
-              disabled={busy}
-            />
-
-            <span className="ibox mx-auto mb-2">
-              <Icon n="upload" />
-            </span>
-
-            <strong className="d-block">
-              اختاري صورة تقرير للمراجعة التعليمية
-            </strong>
-
-            <span className="small text-secondary">
-              JPG أو PNG فقط — بحد أقصى 5 ميجابايت
-            </span>
-          </label>
-
-          {file && (
-            <div className="note gray mb-3">
-              <Icon n="file-earmark-image" /> {file.name}
-            </div>
-          )}
-
-          {/* Start OCR */}
-          <button
-            className="btn btn-red w-100 py-2"
-            onClick={start}
-            disabled={!file || busy}
-          >
-            <Icon n="stars" />{" "}
-            {loading
-              ? "جاري قراءة التقرير..."
-              : "بدء قراءة التقرير"}
-          </button>
-
-          {loading && (
-            <div className="mt-3 text-center">
-              <div
-                className="spinner-border spinner-border-sm text-danger"
-                role="status"
-              />
-              <p className="small text-secondary mt-2 mb-0">
-                قد تستغرق قراءة الصورة بعض الوقت.
-                يرجى الانتظار.
-              </p>
-            </div>
-          )}
-
-          {/* OCR error */}
-          {error && (
-            <div className="mt-3">
-              <Note t="red" n="exclamation-circle">
-                {error}
-              </Note>
-            </div>
-          )}
-
+    <section className="oc-card ai-chat" dir="rtl">
+      <header className="ai-head"><span className="ibox red"><Icon n="robot" /></span><div className="flex-grow-1"><strong>OncoCare AI Assistant</strong><div className="small text-secondary">مساعد لفهم التقارير الطبية</div></div><button className="btn btn-outline-secondary" onClick={newChat} disabled={busy}><Icon n="plus-lg" /> محادثة جديدة</button></header>
+      
+      <div className="ai-feed" ref={feed} aria-busy={busy}>
+        {!sentFile && !messages.length && <div className="ai-welcome"><span className="ibox red mx-auto"><Icon n="stars" /></span><h2>أهلاً بك في OncoCare AI</h2><p className="text-secondary">كيف يمكنني مساعدتك اليوم؟</p><div className="ai-prompts">{[["file-earmark-image","فهم تقرير طبي"],["scan","استخراج نتائج التحاليل"],["chat-dots","شرح مصطلح طبي"],["clipboard","أسئلة للطبيب"]].map(([icon,label],i)=><button key={label} className="ai-prompt" onClick={()=> i<2 ? picker.current?.click() : setDraft(i===2?"ما معنى الهيموجلوبين؟":"ما الأسئلة التي يمكنني طرحها على الطبيب؟")}><Icon n={icon}/><span>{label}</span></button>)}</div></div>}
+        {messages.slice(0, sentFile ? reportPosition : 0).map((m,i)=>m.role==="user"?<div key={i} className="ai-user" dir="auto">{m.text}</div>:<div key={i} className="ai-assistant"><span className="ibox red"><Icon n="robot"/></span><div className="ai-content" dir="auto"><div dir="auto" style={{unicodeBidi:"plaintext",textAlign:"start"}}>{m.text}</div>{(m.sources?.length || m.source) ? <details className="small text-secondary mt-2"><summary>المصادر</summary>{m.sources?.map((source,j)=><small key={j} className="d-block text-secondary" dir="auto">{source.title} {/^https:\/\/(www\.cancer\.gov|medlineplus\.gov)\//.test(source.url||"") && <a href={source.url} target="_blank" rel="noreferrer">المصدر</a>}</small>)}{m.source && <small className="d-block text-secondary mt-2" dir="ltr">Source: {m.source}</small>}</details> : null}</div></div>)}
+        {sentFile && <><div className="ai-user"><Icon n="file-earmark-image" /> {sentFile}{preview && <img src={preview} alt="صورة التقرير المرفق" style={{display:"block",maxWidth:"100%",maxHeight:240,objectFit:"contain",marginTop:8}} />}</div><div className="ai-assistant"><span className="ibox red"><Icon n="robot"/></span><div className="ai-content">{explaining && <p role="status">جاري تجهيز الملخص…</p>}{loading && <p role="status">جاري قراءة التقرير… قد يستغرق ذلك بعض الوقت.</p>}
           {/* Extracted text */}
           {step === 3 && result && (
             <div className="mt-3">
@@ -295,8 +228,7 @@ export default function AiReview() {
                 <b>تم استخراج النص من الصورة.</b>
 
                 <p className="mb-0 mt-2">
-                  راجعي النص والأرقام والوحدات
-                  مع التقرير الأصلي قبل طلب الملخص.
+                  راجع القيم والوحدات مع التقرير الأصلي؛ الاستخراج قد يخطئ.
                 </p>
               </Note>
 
@@ -324,48 +256,6 @@ export default function AiReview() {
                 </div>
               )}
 
-              {/* User review confirmation */}
-              <div className="form-check mt-3">
-                <input
-                  className="form-check-input"
-                  type="checkbox"
-                  id="review-report"
-                  checked={reviewed}
-                  disabled={busy}
-                  onChange={(e) => {
-                    setReviewed(e.target.checked);
-                    setReport(null);
-                    setExplainError("");
-                    setShowDetails(false);
-                  }}
-                />
-
-                <label
-                  className="form-check-label"
-                  htmlFor="review-report"
-                >
-                  راجعت النص والأرقام والوحدات
-                  مع صورة التقرير الأصلية.
-                </label>
-              </div>
-
-              <p className="small text-secondary mt-2">
-                تأكيد المراجعة لا يعني اعتماد
-                النتائج طبياً.
-              </p>
-
-              {/* Request report summary */}
-              <button
-                className="btn btn-red w-100 py-2 mt-2"
-                onClick={explainReport}
-                disabled={!reviewed || busy}
-              >
-                <Icon n="stars" />{" "}
-                {explaining
-                  ? "جاري تجهيز الملخص..."
-                  : "عرض ملخص التقرير"}
-              </button>
-
               {explainError && (
                 <div className="mt-3">
                   <Note t="red" n="exclamation-circle">
@@ -375,8 +265,6 @@ export default function AiReview() {
               )}
             </div>
           )}
-        </Card>
-
         {/* Structured report result */}
         {report && (
           <div className="mt-3">
@@ -495,9 +383,7 @@ export default function AiReview() {
                           {term.limitations}
                         </Note>
 
-                        {term.source?.url?.startsWith(
-                          "https://medlineplus.gov/"
-                        ) && (
+                        {(term.source?.url?.startsWith("https://medlineplus.gov/") || term.source?.url?.startsWith("https://www.cancer.gov/")) && (
                           <a
                             className="small d-inline-block mt-2"
                             href={term.source.url}
@@ -566,82 +452,21 @@ export default function AiReview() {
                   </div>
                 )}
 
-              <div className="mt-3">
-                <Note t="red" n="exclamation-circle">
-                  {report.disclaimer ||
-                    "مساعد OncoCare ليس بديلاً عن الطبيب المعالج."}
-                </Note>
-              </div>
             </Card>
           </div>
         )}
+</div></div></>}
+        {messages.slice(sentFile ? reportPosition : 0).map((m,i)=>m.role==="user"?<div key={i} className="ai-user" dir="auto">{m.text}</div>:<div key={i} className="ai-assistant"><span className="ibox red"><Icon n="robot"/></span><div className="ai-content" dir="auto"><div dir="auto" style={{unicodeBidi:"plaintext",textAlign:"start"}}>{m.text}</div>{(m.sources?.length || m.source) ? <details className="small text-secondary mt-2"><summary>المصادر</summary>{m.sources?.map((source,j)=><small key={j} className="d-block text-secondary" dir="auto">{source.title} {/^https:\/\/(www\.cancer\.gov|medlineplus\.gov)\//.test(source.url||"") && <a href={source.url} target="_blank" rel="noreferrer">المصدر</a>}</small>)}{m.source && <small className="d-block text-secondary mt-2" dir="ltr">Source: {m.source}</small>}</details> : null}</div></div>)}
+        {asking && <p role="status" className="text-secondary">جاري تجهيز الرد…</p>}
+        {error && <Note t="red" n="exclamation-circle">{error}{sentFile && !result && <button className="btn btn-outline-secondary ms-2" disabled={busy} onClick={start}>إعادة المحاولة</button>}</Note>}
       </div>
-
-      {/* Existing sidebar */}
-      <div className="col-lg-6 d-grid gap-3 align-content-start">
-        <Note t="amber" n="exclamation-circle">
-          <b>تحقق آلي — ليس تشخيصاً</b>{" "}
-          هذا المساعد يستخرج النصوص من صور التقارير
-          وينظم المعلومات المستخرجة،
-          ولا يقدم تشخيصاً أو وصفة أو توصية علاجية،
-          ولا يغيّر الجرعات. اعتمدي على الطبيب والفريق
-          السريري في تفسير النتائج.
-        </Note>
-
-        <Card
-          icon="question-circle"
-          title="قبل استخدام النص المستخرج"
-          sub="تحققي من المصدر والتاريخ واقرئي التقرير الأصلي."
-        >
-          <Checks
-            items={[
-              "تأكدي من وضوح صورة التقرير واكتمالها.",
-              "راجعي كل رقم ووحدة قياس مقابل الملف الأصلي.",
-              "استخدمي بيانات تجريبية فقط في مرحلة التطوير.",
-              "ناقشي تفسير النتائج مع الطبيب المعالج.",
-            ]}
-          />
-        </Card>
-
-        <Card
-          title="تعذر قراءة الملف؟"
-          sub="قد تكون الصورة غير واضحة أو صيغة الملف غير مناسبة."
-        >
-          <div className="d-flex flex-wrap gap-2">
-            {[
-              ["read", "عرض حالة تعذر القراءة"],
-              ["type", "عرض حالة نوع غير مدعوم"],
-              ["down", "عرض حالة عدم توفر الخدمة"],
-            ].map(([k, t]) => (
-              <Btn
-                key={k}
-                cls="btn-outline-secondary"
-                onClick={() => setDemo(demos[k])}
-              >
-                {t}
-              </Btn>
-            ))}
-          </div>
-
-          {demo && (
-            <div className="mt-3">
-              <Note t="gray" n="info-circle">
-                {demo}
-              </Note>
-            </div>
-          )}
-        </Card>
-      </div>
-
-      {/* Existing emergency notice */}
-      <div className="col-12">
-        <Note t="red" n="exclamation-circle">
-          تحقق آلي — ليس تشخيصاً · لا وصفة علاجية ·
-          لا تعديل للجرعات. OncoCare ليس خدمة طوارئ؛
-          في الطوارئ اتصلي بالإسعاف المصري على{" "}
-          <u>123</u> فوراً.
-        </Note>
-      </div>
-    </div>
+      <form className="ai-compose" onSubmit={send}>
+        {file && !sentFile && <div className="ai-attachment"><Icon n="file-earmark-image"/> {file.name}<button type="button" className="btn btn-sm" onClick={()=>{setFile(null); if(picker.current)picker.current.value="";}} disabled={busy} aria-label="إزالة المرفق"><Icon n="x-lg"/></button></div>}
+        <textarea rows={2} maxLength={2000} value={draft} onChange={e=>setDraft(e.target.value)} disabled={busy} placeholder="اكتب سؤالك أو أرفق صورة تقرير…" aria-label="رسالة" />
+        <div className="ai-actions"><input ref={picker} type="file" accept=".jpg,.jpeg,.png" hidden onChange={handleFileChange} disabled={busy || Boolean(sentFile)}/><button type="button" className="btn btn-outline-secondary" disabled={busy || Boolean(sentFile)} onClick={()=>picker.current?.click()}><Icon n="paperclip"/> إرفاق صورة</button><small className="text-secondary">JPG / PNG · 5 MB</small><button type="submit" className="btn btn-red ms-auto" disabled={busy || (!draft.trim() && (!file || Boolean(sentFile)))}><Icon n="arrow-up"/> إرسال</button></div>
+      </form>
+      <div className="ai-footer">نسخة تجريبية — معلومات طبية غير مراجعة، للتثقيف فقط — لا ترفع بيانات مرضى حقيقية. لا تشخيص أو وصفة أو تعديل جرعات. في الطوارئ اتصل بالإسعاف 123.</div>
+    </section>
   );
 }
+

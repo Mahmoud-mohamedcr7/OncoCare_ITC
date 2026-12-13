@@ -1,0 +1,779 @@
+{
+  "version": "1.3.0",
+  "language": "ar-EG",
+  "purpose": "educational_only",
+  "reviewStatus": "pending_medical_review",
+  "patientDisplayAllowed": false,
+  "disclaimer": "المعلومات دي للتوعية فقط، ومش بديل عن مراجعة الطبيب.",
+  "terms": [
+    {
+      "id": "hemoglobin",
+      "name": "Hemoglobin",
+      "arabicName": "الهيموجلوبين",
+      "aliases": [
+        "Hemoglobin",
+        "HGB",
+        "Hb",
+        "Haemoglobin"
+      ],
+      "category": "CBC",
+      "summary": "الهيموجلوبين بروتين موجود في كرات الدم الحمراء، وبيساعد في نقل الأكسجين لأجزاء الجسم.",
+      "details": "تحليل الهيموجلوبين بيقيس تركيز البروتين ده في الدم. الطبيب بيراجع النتيجة مع الأعراض والتاريخ الطبي وباقي التحاليل عشان يفهم معناها.",
+      "limitations": "القيمة وحدها مش كافية لتشخيص الأنيميا أو تحديد سببها.",
+      "questionsForDoctor": [
+        "إيه معنى نتيجة الهيموجلوبين بالنسبة لحالتي؟",
+        "هل العلاج اللي باخده ممكن يؤثر على الهيموجلوبين؟",
+        "هل محتاج تحاليل إضافية؟"
+      ],
+      "source": {
+        "organization": "MedlinePlus - U.S. National Library of Medicine",
+        "title": "Hemoglobin Test",
+        "url": "https://medlineplus.gov/lab-tests/hemoglobin-test/"
+      },
+      "reviewStatus": "pending_medical_review",
+      "reviewedBy": null,
+      "reviewedAt": null
+    },
+    {
+      "id": "white_blood_cells",
+      "name": "White Blood Cell Count",
+      "arabicName": "عدد كرات الدم البيضاء",
+      "aliases": [
+        "WBC",
+        "WBC Count",
+        "White Blood Cells",
+        "White Blood Cell Count",
+        "Leukocyte Count"
+      ],
+      "category": "CBC",
+      "summary": "كرات الدم البيضاء جزء من جهاز المناعة، وبتساعد الجسم في مقاومة العدوى.",
+      "details": "التحليل ده بيقيس العدد الإجمالي لكرات الدم البيضاء. فيه أنواع مختلفة منها، وبعض علاجات السرطان ممكن تؤثر على عددها. الطبيب ممكن يحتاج يعرف عدد كل نوع عشان يفسر النتيجة.",
+      "limitations": "العدد الإجمالي وحده مش كافي للحكم على كفاءة المناعة أو تأكيد وجود عدوى أو استبعادها.",
+      "questionsForDoctor": [
+        "إيه معنى عدد كرات الدم البيضاء بالنسبة لحالتي؟",
+        "هل العلاج الحالي ممكن يؤثر على العدد؟",
+        "هل محتاج أعرف عدد الخلايا المتعادلة Neutrophils؟"
+      ],
+      "source": {
+        "organization": "MedlinePlus - U.S. National Library of Medicine",
+        "title": "White Blood Count (WBC)",
+        "url": "https://medlineplus.gov/lab-tests/white-blood-count-wbc/"
+      },
+      "reviewStatus": "pending_medical_review",
+      "reviewedBy": null,
+      "reviewedAt": null
+    },
+    {
+      "id": "platelets",
+      "name": "Platelet Count",
+      "arabicName": "عدد الصفائح الدموية",
+      "aliases": [
+        "Platelets",
+        "Platelet Count",
+        "PLT",
+        "PLT Count",
+        "Thrombocyte Count"
+      ],
+      "category": "CBC",
+      "summary": "الصفائح الدموية بتساعد الجسم في تكوين الجلطات اللازمة لإيقاف النزيف.",
+      "details": "تحليل عدد الصفائح الدموية بيقيس عددها في الدم. العدد مختلف عن كفاءة عمل الصفائح، والطبيب بيراجع النتيجة مع باقي المعلومات الطبية.",
+      "limitations": "عدد الصفائح وحده مش كافي للحكم على كفاءة التجلط أو استبعاد خطر النزيف.",
+      "questionsForDoctor": [
+        "إيه معنى عدد الصفائح بالنسبة لحالتي؟",
+        "هل العلاج الحالي ممكن يؤثر على عدد الصفائح؟",
+        "هل فيه احتياطات محتاج أعرفها بخصوص النزيف؟"
+      ],
+      "source": {
+        "organization": "MedlinePlus - U.S. National Library of Medicine",
+        "title": "Platelet Tests",
+        "url": "https://medlineplus.gov/lab-tests/platelet-tests/"
+      },
+      "reviewStatus": "pending_medical_review",
+      "reviewedBy": null,
+      "reviewedAt": null
+    },
+    {
+      "id": "red_blood_cells",
+      "name": "Red Blood Cell Count",
+      "arabicName": "عدد كرات الدم الحمراء",
+      "aliases": [
+        "RBC",
+        "RBC Count",
+        "Red Blood Cells",
+        "Red Blood Cell Count",
+        "Erythrocyte Count"
+      ],
+      "category": "CBC",
+      "summary": "كرات الدم الحمراء بتساعد في نقل الأكسجين لأنسجة الجسم.",
+      "details": "التحليل بيقيس عدد كرات الدم الحمراء، والطبيب بيراجعه مع الهيموجلوبين وباقي مؤشرات الدم.",
+      "limitations": "عدد كرات الدم الحمراء وحده مش كافي لتحديد سبب أي تغير في النتيجة.",
+      "questionsForDoctor": [
+        "إيه معنى عدد كرات الدم الحمراء بالنسبة لحالتي؟",
+        "هل محتاج مراجعة باقي مؤشرات كرات الدم الحمراء؟"
+      ],
+      "source": {
+        "organization": "MedlinePlus - U.S. National Library of Medicine",
+        "title": "Complete Blood Count (CBC)",
+        "url": "https://medlineplus.gov/lab-tests/complete-blood-count-cbc/"
+      },
+      "reviewStatus": "pending_medical_review",
+      "reviewedBy": null,
+      "reviewedAt": null
+    },
+    {
+      "id": "hematocrit",
+      "name": "Hematocrit",
+      "arabicName": "الهيماتوكريت",
+      "aliases": [
+        "HCT",
+        "Hematocrit",
+        "Haematocrit",
+        "PCV",
+        "Packed Cell Volume"
+      ],
+      "category": "CBC",
+      "summary": "الهيماتوكريت بيوضح نسبة حجم كرات الدم الحمراء من حجم الدم الكلي.",
+      "details": "القياس بيساعد الطبيب في مراجعة مكونات الدم مع باقي نتائج CBC.",
+      "limitations": "القيمة وحدها مش كافية لتشخيص حالة طبية.",
+      "questionsForDoctor": [
+        "إيه معنى الهيماتوكريت بالنسبة لحالتي؟",
+        "إزاي النتيجة مرتبطة بالهيموجلوبين؟"
+      ],
+      "source": {
+        "organization": "MedlinePlus - U.S. National Library of Medicine",
+        "title": "Complete Blood Count (CBC)",
+        "url": "https://medlineplus.gov/lab-tests/complete-blood-count-cbc/"
+      },
+      "reviewStatus": "pending_medical_review",
+      "reviewedBy": null,
+      "reviewedAt": null
+    },
+    {
+      "id": "mcv",
+      "name": "Mean Corpuscular Volume",
+      "arabicName": "متوسط حجم كرات الدم الحمراء",
+      "aliases": [
+        "MCV",
+        "Mean Corpuscular Volume",
+        "Mean Cell Volume"
+      ],
+      "category": "CBC",
+      "summary": "MCV بيقيس متوسط حجم كرة الدم الحمراء.",
+      "details": "الطبيب بيستخدم المؤشر مع باقي قياسات كرات الدم الحمراء لفهم خصائصها.",
+      "limitations": "متوسط حجم الخلايا وحده مش كافي لتحديد سبب أي تغير.",
+      "questionsForDoctor": [
+        "إيه معنى متوسط حجم كرات الدم الحمراء؟",
+        "هل محتاج مراجعة مؤشرات الدم الأخرى؟"
+      ],
+      "source": {
+        "organization": "MedlinePlus - U.S. National Library of Medicine",
+        "title": "Red Blood Cell (RBC) Indices",
+        "url": "https://medlineplus.gov/lab-tests/red-blood-cell-rbc-indices/"
+      },
+      "reviewStatus": "pending_medical_review",
+      "reviewedBy": null,
+      "reviewedAt": null
+    },
+    {
+      "id": "mch",
+      "name": "Mean Corpuscular Hemoglobin",
+      "arabicName": "متوسط كمية الهيموجلوبين في كرة الدم الحمراء",
+      "aliases": [
+        "MCH",
+        "Mean Corpuscular Hemoglobin",
+        "Mean Cell Hemoglobin",
+        "Mean Corpuscular Haemoglobin"
+      ],
+      "category": "CBC",
+      "summary": "MCH بيوضح متوسط كمية الهيموجلوبين في كرة الدم الحمراء.",
+      "details": "المؤشر جزء من مجموعة قياسات بتوضح خصائص كرات الدم الحمراء.",
+      "limitations": "القياس وحده لا يحدد سبب تغير كمية الهيموجلوبين.",
+      "questionsForDoctor": [
+        "إيه الفرق بين MCH والهيموجلوبين؟",
+        "إيه المؤشرات الأخرى المرتبطة بالنتيجة؟"
+      ],
+      "source": {
+        "organization": "MedlinePlus - U.S. National Library of Medicine",
+        "title": "Red Blood Cell (RBC) Indices",
+        "url": "https://medlineplus.gov/lab-tests/red-blood-cell-rbc-indices/"
+      },
+      "reviewStatus": "pending_medical_review",
+      "reviewedBy": null,
+      "reviewedAt": null
+    },
+    {
+      "id": "mchc",
+      "name": "Mean Corpuscular Hemoglobin Concentration",
+      "arabicName": "متوسط تركيز الهيموجلوبين في كرات الدم الحمراء",
+      "aliases": [
+        "MCHC",
+        "Mean Corpuscular Hemoglobin Concentration",
+        "Mean Cell Hemoglobin Concentration",
+        "Mean Corpuscular Haemoglobin Concentration"
+      ],
+      "category": "CBC",
+      "summary": "MCHC بيوضح متوسط تركيز الهيموجلوبين داخل كرات الدم الحمراء.",
+      "details": "المؤشر مختلف عن MCH، لأنه متعلق بالتركيز وليس كمية الهيموجلوبين في الخلية فقط.",
+      "limitations": "لا يمكن الاعتماد على المؤشر وحده لتحديد حالة طبية.",
+      "questionsForDoctor": [
+        "إيه الفرق بين MCH وMCHC؟",
+        "إيه معنى النتيجة مع باقي تحليل الدم؟"
+      ],
+      "source": {
+        "organization": "MedlinePlus - U.S. National Library of Medicine",
+        "title": "Red Blood Cell (RBC) Indices",
+        "url": "https://medlineplus.gov/lab-tests/red-blood-cell-rbc-indices/"
+      },
+      "reviewStatus": "pending_medical_review",
+      "reviewedBy": null,
+      "reviewedAt": null
+    },
+    {
+      "id": "rdw",
+      "name": "Red Cell Distribution Width",
+      "arabicName": "تفاوت أحجام كرات الدم الحمراء",
+      "aliases": [
+        "RDW",
+        "RDW-CV",
+        "RDW-SD",
+        "Red Cell Distribution Width"
+      ],
+      "category": "CBC",
+      "summary": "RDW بيوضح مدى اختلاف أحجام كرات الدم الحمراء.",
+      "details": "المؤشر بيساعد في وصف توزيع أحجام الخلايا. توجد طرق مختلفة للتعبير عنه، منها RDW-CV وRDW-SD.",
+      "limitations": "لازم نميز بين نوع القياس ووحدته، ولا يمكن تشخيص حالة من المؤشر وحده.",
+      "questionsForDoctor": [
+        "إيه نوع RDW الموجود في التقرير؟",
+        "إزاي النتيجة مرتبطة بقياس MCV؟"
+      ],
+      "source": {
+        "organization": "MedlinePlus - U.S. National Library of Medicine",
+        "title": "Red Blood Cell (RBC) Indices",
+        "url": "https://medlineplus.gov/lab-tests/red-blood-cell-rbc-indices/"
+      },
+      "reviewStatus": "pending_medical_review",
+      "reviewedBy": null,
+      "reviewedAt": null
+    },
+    {
+      "id": "neutrophils",
+      "name": "Neutrophils",
+      "arabicName": "الخلايا المتعادلة",
+      "aliases": [
+        "Neutrophils",
+        "Neutrophil",
+        "NEUT",
+        "NEUT%",
+        "NEUT#",
+        "Neutrophil Count",
+        "Neutrophils %"
+      ],
+      "category": "CBC",
+      "summary": "الخلايا المتعادلة نوع من كرات الدم البيضاء بيشارك في مقاومة العدوى.",
+      "details": "ممكن التقرير يعرض نسبتها المئوية أو عددها المطلق، والاتنين قياسات مختلفة.",
+      "limitations": "النسبة وحدها لا تعبر بالضرورة عن العدد المطلق أو كفاءة المناعة.",
+      "questionsForDoctor": [
+        "هل النتيجة نسبة مئوية ولا عدد مطلق؟",
+        "هل محتاج مراجعة قياس ANC؟"
+      ],
+      "source": {
+        "organization": "MedlinePlus - U.S. National Library of Medicine",
+        "title": "Blood Differential",
+        "url": "https://medlineplus.gov/lab-tests/blood-differential/"
+      },
+      "reviewStatus": "pending_medical_review",
+      "reviewedBy": null,
+      "reviewedAt": null
+    },
+    {
+      "id": "lymphocytes",
+      "name": "Lymphocytes",
+      "arabicName": "الخلايا الليمفاوية",
+      "aliases": [
+        "Lymphocytes",
+        "Lymphocyte",
+        "LYMPH",
+        "LYM",
+        "LYMPH%",
+        "LYMPH#",
+        "Lymphocyte Count",
+        "Lymphocytes %"
+      ],
+      "category": "CBC",
+      "summary": "الخلايا الليمفاوية جزء من جهاز المناعة.",
+      "details": "تشمل أنواع مختلفة من الخلايا المناعية، ومنها الخلايا البائية والتائية.",
+      "limitations": "عدد الخلايا الليمفاوية وحده لا يكفي لتقييم وظائف جهاز المناعة.",
+      "questionsForDoctor": [
+        "هل القياس نسبة مئوية ولا عدد مطلق؟",
+        "إيه معنى القياس مع باقي كرات الدم البيضاء؟"
+      ],
+      "source": {
+        "organization": "MedlinePlus - U.S. National Library of Medicine",
+        "title": "Blood Differential",
+        "url": "https://medlineplus.gov/lab-tests/blood-differential/"
+      },
+      "reviewStatus": "pending_medical_review",
+      "reviewedBy": null,
+      "reviewedAt": null
+    },
+    {
+      "id": "monocytes",
+      "name": "Monocytes",
+      "arabicName": "الخلايا الوحيدة",
+      "aliases": [
+        "Monocytes",
+        "Monocyte",
+        "MONO",
+        "MON",
+        "MONO%",
+        "MONO#",
+        "Monocyte Count",
+        "Monocytes %"
+      ],
+      "category": "CBC",
+      "summary": "الخلايا الوحيدة نوع من كرات الدم البيضاء.",
+      "details": "بتشارك في الاستجابة المناعية والتخلص من بعض الميكروبات وبقايا الخلايا.",
+      "limitations": "القياس وحده لا يؤكد أو يستبعد وجود عدوى.",
+      "questionsForDoctor": [
+        "إيه معنى عدد الخلايا الوحيدة بالنسبة لحالتي؟",
+        "هل النتيجة محتاجة مراجعة مع باقي التحاليل؟"
+      ],
+      "source": {
+        "organization": "MedlinePlus - U.S. National Library of Medicine",
+        "title": "Blood Differential",
+        "url": "https://medlineplus.gov/lab-tests/blood-differential/"
+      },
+      "reviewStatus": "pending_medical_review",
+      "reviewedBy": null,
+      "reviewedAt": null
+    },
+    {
+      "id": "eosinophils",
+      "name": "Eosinophils",
+      "arabicName": "الخلايا الحمضية",
+      "aliases": [
+        "Eosinophils",
+        "Eosinophil",
+        "EOS",
+        "EOS%",
+        "EOS#",
+        "Eosinophil Count",
+        "Eosinophils %"
+      ],
+      "category": "CBC",
+      "summary": "الخلايا الحمضية نوع من كرات الدم البيضاء.",
+      "details": "بتشارك في بعض الاستجابات المناعية، ومنها الاستجابات المرتبطة بالحساسية والطفيليات.",
+      "limitations": "النتيجة وحدها لا تكفي لتحديد سبب تغير العدد.",
+      "questionsForDoctor": [
+        "إيه معنى القياس بالنسبة لحالتي؟",
+        "هل فيه معلومات طبية أخرى لازمة لفهم النتيجة؟"
+      ],
+      "source": {
+        "organization": "MedlinePlus - U.S. National Library of Medicine",
+        "title": "Blood Differential",
+        "url": "https://medlineplus.gov/lab-tests/blood-differential/"
+      },
+      "reviewStatus": "pending_medical_review",
+      "reviewedBy": null,
+      "reviewedAt": null
+    },
+    {
+      "id": "basophils",
+      "name": "Basophils",
+      "arabicName": "الخلايا القاعدية",
+      "aliases": [
+        "Basophils",
+        "Basophil",
+        "BASO",
+        "BAS",
+        "BASO%",
+        "BASO#",
+        "Basophil Count",
+        "Basophils %"
+      ],
+      "category": "CBC",
+      "summary": "الخلايا القاعدية نوع من كرات الدم البيضاء.",
+      "details": "بتشارك في بعض الاستجابات المناعية والمرتبطة بالحساسية.",
+      "limitations": "العدد أو النسبة وحدهما لا يكفيان لتشخيص حالة طبية.",
+      "questionsForDoctor": [
+        "إيه معنى نتيجة الخلايا القاعدية؟",
+        "إزاي النتيجة مرتبطة بباقي أنواع كرات الدم البيضاء؟"
+      ],
+      "source": {
+        "organization": "MedlinePlus - U.S. National Library of Medicine",
+        "title": "Blood Differential",
+        "url": "https://medlineplus.gov/lab-tests/blood-differential/"
+      },
+      "reviewStatus": "pending_medical_review",
+      "reviewedBy": null,
+      "reviewedAt": null
+    },
+    {
+      "id": "anc",
+      "name": "Absolute Neutrophil Count",
+      "arabicName": "العدد المطلق للخلايا المتعادلة",
+      "aliases": [
+        "ANC",
+        "Absolute Neutrophil Count",
+        "Absolute Neutrophils",
+        "Neutrophils Absolute"
+      ],
+      "category": "CBC",
+      "summary": "ANC بيقيس العدد المطلق للخلايا المتعادلة في الدم.",
+      "details": "القياس له أهمية في متابعة بعض مرضى الأورام، لأن بعض علاجات السرطان ممكن تؤثر على عدد الخلايا المتعادلة.",
+      "limitations": "لازم الطبيب يراجع القياس مع الأعراض والتاريخ الطبي والعلاج الحالي. النظام لا يحدد درجة الخطورة أو القرارات العلاجية.",
+      "questionsForDoctor": [
+        "إيه معنى ANC بالنسبة لخطة المتابعة الخاصة بي؟",
+        "هل العلاج الحالي ممكن يؤثر على العدد؟",
+        "إمتى لازم أتواصل مع الفريق الطبي؟"
+      ],
+      "source": {
+        "organization": "National Cancer Institute",
+        "title": "Absolute Neutrophil Count",
+        "url": "https://www.cancer.gov/publications/dictionaries/cancer-terms/def/absolute-neutrophil-count"
+      },
+      "reviewStatus": "pending_medical_review",
+      "reviewedBy": null,
+      "reviewedAt": null
+    },
+    {
+      "id": "chemotherapy",
+      "name": "Chemotherapy",
+      "arabicName": "العلاج الكيماوي",
+      "aliases": [
+        "العلاج الكيميائي",
+        "الكيماوي",
+        "chemo"
+      ],
+      "category": "Oncology education",
+      "summary": "علاج قد يؤثر على الخلايا سريعة النمو، بما فيها خلايا السرطان وبعض الخلايا السليمة.",
+      "details": "قد يصاحبه تعب أو غثيان أو تساقط الشعر.",
+      "limitations": "معلومات عامة لا تحدد سبب الأعراض أو العلاج المناسب لشخص بعينه.",
+      "questionsForDoctor": [
+        "ما الآثار التي ينبغي إبلاغ الفريق الطبي بها؟"
+      ],
+      "source": {
+        "organization": "National Cancer Institute",
+        "title": "Chemotherapy to Treat Cancer",
+        "url": "https://www.cancer.gov/about-cancer/treatment/types/chemotherapy"
+      },
+      "reviewStatus": "pending_medical_review",
+      "reviewedBy": null,
+      "reviewedAt": null
+    },
+    {
+      "id": "radiation_therapy",
+      "name": "Radiation therapy",
+      "arabicName": "العلاج الإشعاعي",
+      "aliases": [
+        "radiotherapy",
+        "العلاج بالاشعاع",
+        "الاشعاعي"
+      ],
+      "category": "Oncology education",
+      "summary": "يستخدم الإشعاع لإتلاف خلايا السرطان أو إبطاء نموها.",
+      "details": "قد تتأثر الأنسجة السليمة القريبة، وتختلف الآثار حسب المنطقة المعالجة.",
+      "limitations": "معلومات عامة لا تحدد سبب الأعراض أو العلاج المناسب لشخص بعينه.",
+      "questionsForDoctor": [
+        "ما الآثار التي ينبغي إبلاغ الفريق الطبي بها؟"
+      ],
+      "source": {
+        "organization": "National Cancer Institute",
+        "title": "Radiation Therapy Side Effects",
+        "url": "https://www.cancer.gov/about-cancer/treatment/types/radiation-therapy/side-effects"
+      },
+      "reviewStatus": "pending_medical_review",
+      "reviewedBy": null,
+      "reviewedAt": null
+    },
+    {
+      "id": "cancer_fatigue",
+      "name": "Cancer fatigue",
+      "arabicName": "الإرهاق المرتبط بالسرطان",
+      "aliases": [
+        "fatigue",
+        "التعب",
+        "الارهاق"
+      ],
+      "category": "Oncology education",
+      "summary": "إحساس بالإجهاد قد يرتبط بالسرطان أو علاجه.",
+      "details": "قد لا يزول بالكامل بالراحة أو النوم.",
+      "limitations": "معلومات عامة لا تحدد سبب الأعراض أو العلاج المناسب لشخص بعينه.",
+      "questionsForDoctor": [
+        "ما الآثار التي ينبغي إبلاغ الفريق الطبي بها؟"
+      ],
+      "source": {
+        "organization": "National Cancer Institute",
+        "title": "Cancer Fatigue",
+        "url": "https://www.cancer.gov/about-cancer/treatment/side-effects/fatigue"
+      },
+      "reviewStatus": "pending_medical_review",
+      "reviewedBy": null,
+      "reviewedAt": null
+    },
+    {
+      "id": "nausea",
+      "name": "Nausea and vomiting",
+      "arabicName": "الغثيان والقيء",
+      "aliases": [
+        "nausea",
+        "vomiting",
+        "الغثيان",
+        "القيء"
+      ],
+      "category": "Oncology education",
+      "summary": "قد يحدث الغثيان أو القيء مع بعض علاجات السرطان.",
+      "details": "تختلف احتمالية حدوثهما حسب العلاج.",
+      "limitations": "معلومات عامة لا تحدد سبب الأعراض أو العلاج المناسب لشخص بعينه.",
+      "questionsForDoctor": [
+        "ما الآثار التي ينبغي إبلاغ الفريق الطبي بها؟"
+      ],
+      "source": {
+        "organization": "National Cancer Institute",
+        "title": "Nausea and Vomiting and Cancer",
+        "url": "https://www.cancer.gov/about-cancer/treatment/side-effects/nausea-vomiting?cid=eb_govdel_cancerinfo"
+      },
+      "reviewStatus": "pending_medical_review",
+      "reviewedBy": null,
+      "reviewedAt": null
+    },
+    {
+      "id": "infection",
+      "name": "Infection",
+      "arabicName": "العدوى",
+      "aliases": [
+        "infection risk",
+        "خطر العدوى"
+      ],
+      "category": "Oncology education",
+      "summary": "قد تزيد بعض علاجات السرطان خطر العدوى بسبب انخفاض خلايا الدم البيضاء.",
+      "details": "علامات العدوى أثناء علاج السرطان تستلزم التواصل العاجل مع الفريق الطبي.",
+      "limitations": "معلومات عامة لا تحدد سبب الأعراض أو العلاج المناسب لشخص بعينه.",
+      "questionsForDoctor": [
+        "ما الآثار التي ينبغي إبلاغ الفريق الطبي بها؟"
+      ],
+      "source": {
+        "organization": "National Cancer Institute",
+        "title": "Infection and Neutropenia during Cancer Treatment",
+        "url": "https://www.cancer.gov/about-cancer/treatment/side-effects/infection"
+      },
+      "reviewStatus": "pending_medical_review",
+      "reviewedBy": null,
+      "reviewedAt": null
+    },
+    {
+      "id": "hair_loss",
+      "name": "Hair loss",
+      "arabicName": "تساقط الشعر",
+      "aliases": [
+        "alopecia",
+        "تساقط الشعر"
+      ],
+      "category": "Oncology education",
+      "summary": "قد يحدث تساقط الشعر مع بعض أنواع العلاج الكيماوي.",
+      "details": "لا تحدث الآثار الجانبية بنفس الشكل لكل الأشخاص.",
+      "limitations": "معلومات عامة لا تحدد سبب الأعراض أو العلاج المناسب لشخص بعينه.",
+      "questionsForDoctor": [
+        "ما الآثار التي ينبغي إبلاغ الفريق الطبي بها؟"
+      ],
+      "source": {
+        "organization": "National Cancer Institute",
+        "title": "Chemotherapy to Treat Cancer",
+        "url": "https://www.cancer.gov/about-cancer/treatment/types/chemotherapy"
+      },
+      "reviewStatus": "pending_medical_review",
+      "reviewedBy": null,
+      "reviewedAt": null
+    },
+    {
+      "id": "mouth_sores",
+      "name": "Mouth sores",
+      "arabicName": "تقرحات الفم",
+      "aliases": [
+        "oral sores",
+        "قرح الفم"
+      ],
+      "category": "Oncology education",
+      "summary": "قد تظهر تقرحات الفم مع بعض علاجات السرطان.",
+      "details": "قد تتأثر الخلايا السليمة المبطنة للفم أثناء العلاج.",
+      "limitations": "معلومات عامة لا تحدد سبب الأعراض أو العلاج المناسب لشخص بعينه.",
+      "questionsForDoctor": [
+        "ما الآثار التي ينبغي إبلاغ الفريق الطبي بها؟"
+      ],
+      "source": {
+        "organization": "National Cancer Institute",
+        "title": "Chemotherapy to Treat Cancer",
+        "url": "https://www.cancer.gov/about-cancer/treatment/types/chemotherapy"
+      },
+      "reviewStatus": "pending_medical_review",
+      "reviewedBy": null,
+      "reviewedAt": null
+    },
+    {
+      "id": "skin_changes",
+      "name": "Skin changes",
+      "arabicName": "تغيرات الجلد",
+      "aliases": [
+        "skin changes",
+        "تغيرات البشرة"
+      ],
+      "category": "Oncology education",
+      "summary": "قد تظهر تغيرات جلدية في المنطقة التي تتلقى العلاج الإشعاعي.",
+      "details": "تختلف الآثار باختلاف موضع العلاج.",
+      "limitations": "معلومات عامة لا تحدد سبب الأعراض أو العلاج المناسب لشخص بعينه.",
+      "questionsForDoctor": [
+        "ما الآثار التي ينبغي إبلاغ الفريق الطبي بها؟"
+      ],
+      "source": {
+        "organization": "National Cancer Institute",
+        "title": "Radiation Therapy Side Effects",
+        "url": "https://www.cancer.gov/about-cancer/treatment/types/radiation-therapy/side-effects"
+      },
+      "reviewStatus": "pending_medical_review",
+      "reviewedBy": null,
+      "reviewedAt": null
+    },
+    {
+      "id": "cancer_causes",
+      "name": "Cancer causes and risk factors",
+      "arabicName": "أسباب السرطان وعوامل الخطورة",
+      "aliases": [
+        "اسباب السرطان",
+        "سبب السرطان",
+        "عوامل الخطورة",
+        "ليه السرطان بيحصل",
+        "cancer causes",
+        "cancer risk factors"
+      ],
+      "category": "oncology",
+      "summary": "السرطان بيحصل نتيجة تغيرات في المادة الوراثية للخلايا بتؤثر على نموها وانقسامها.",
+      "details": "بعض التغيرات بتحصل مع العمر أو أثناء انقسام الخلايا، وبعضها مرتبط بعوامل زي التدخين والأشعة فوق البنفسجية وبعض العدوى أو الاستعداد الوراثي.",
+      "limitations": "وجود عامل خطورة مش معناه إن الشخص هيصاب بالسرطان، ومش دايمًا ممكن نحدد سبب الإصابة عند شخص بعينه.",
+      "questionsForDoctor": [],
+      "source": {
+        "organization": "National Cancer Institute",
+        "title": "Cancer causes and risk factors",
+        "url": "https://www.cancer.gov/about-cancer/causes-prevention/risk"
+      },
+      "reviewStatus": "pending_medical_review",
+      "reviewedBy": null,
+      "reviewedAt": null
+    },
+    {
+      "id": "cancer_basics",
+      "name": "What is cancer",
+      "arabicName": "ما هو السرطان",
+      "aliases": [
+        "ما هو السرطان",
+        "يعني ايه السرطان",
+        "what is cancer",
+        "تعريف السرطان"
+      ],
+      "category": "oncology",
+      "summary": "السرطان مجموعة أمراض بتتميز بنمو خلايا بشكل غير منضبط.",
+      "details": "بعض أنواع السرطان ممكن تنتشر لأجزاء أخرى من الجسم. الأنواع بتختلف حسب الخلايا والأنسجة اللي بدأ فيها المرض.",
+      "limitations": "المعلومات العامة مش كافية لتحديد نوع المرض عند شخص معين.",
+      "questionsForDoctor": [],
+      "source": {
+        "organization": "National Cancer Institute",
+        "title": "What is cancer",
+        "url": "https://www.cancer.gov/about-cancer/understanding/what-is-cancer"
+      },
+      "reviewStatus": "pending_medical_review",
+      "reviewedBy": null,
+      "reviewedAt": null
+    },
+    {
+      "id": "cancer_prevention",
+      "name": "Cancer prevention",
+      "arabicName": "الوقاية من السرطان",
+      "aliases": [
+        "الوقاية من السرطان",
+        "ازاي اقلل خطر السرطان",
+        "cancer prevention"
+      ],
+      "category": "oncology",
+      "summary": "ممكن تقليل خطر بعض أنواع السرطان بتجنب التدخين والحفاظ على نشاط بدني مناسب.",
+      "details": "الحماية من الشمس وبعض اللقاحات والفحوص المناسبة ممكن تكون جزء من الوقاية حسب العمر وعوامل الخطورة.",
+      "limitations": "مفيش طريقة تضمن منع كل أنواع السرطان.",
+      "questionsForDoctor": [],
+      "source": {
+        "organization": "National Cancer Institute",
+        "title": "Cancer prevention",
+        "url": "https://www.cancer.gov/about-cancer/causes-prevention"
+      },
+      "reviewStatus": "pending_medical_review",
+      "reviewedBy": null,
+      "reviewedAt": null
+    },
+    {
+      "id": "cancer_symptoms",
+      "name": "Cancer symptoms",
+      "arabicName": "أعراض السرطان",
+      "aliases": [
+        "اعراض السرطان",
+        "علامات السرطان",
+        "cancer symptoms"
+      ],
+      "category": "oncology",
+      "summary": "أعراض السرطان بتختلف حسب نوعه ومكانه.",
+      "details": "ممكن تشمل تغيرات مستمرة غير معتادة زي كتلة جديدة أو فقدان وزن غير مفسر أو نزيف غير معتاد.",
+      "limitations": "الأعراض دي ممكن تحصل لأسباب تانية، ومش دليل وحدها على السرطان.",
+      "questionsForDoctor": [],
+      "source": {
+        "organization": "National Cancer Institute",
+        "title": "Cancer symptoms",
+        "url": "https://www.cancer.gov/about-cancer/diagnosis-staging/symptoms"
+      },
+      "reviewStatus": "pending_medical_review",
+      "reviewedBy": null,
+      "reviewedAt": null
+    },
+    {
+      "id": "cancer_diagnosis",
+      "name": "Cancer diagnosis",
+      "arabicName": "تشخيص السرطان",
+      "aliases": [
+        "تشخيص السرطان",
+        "ازاي يتم تشخيص السرطان",
+        "cancer diagnosis"
+      ],
+      "category": "oncology",
+      "summary": "تشخيص السرطان ممكن يحتاج فحص طبي وتحاليل وتصوير.",
+      "details": "في حالات كتير بيحتاج الطبيب عينة نسيجية لفحصها، حسب نوع الحالة.",
+      "limitations": "مفيش تحليل واحد يكشف كل أنواع السرطان.",
+      "questionsForDoctor": [],
+      "source": {
+        "organization": "National Cancer Institute",
+        "title": "Cancer diagnosis",
+        "url": "https://www.cancer.gov/about-cancer/diagnosis-staging/diagnosis"
+      },
+      "reviewStatus": "pending_medical_review",
+      "reviewedBy": null,
+      "reviewedAt": null
+    },
+    {
+      "id": "cancer_nutrition",
+      "name": "Nutrition during cancer treatment",
+      "arabicName": "التغذية أثناء علاج السرطان",
+      "aliases": [
+        "التغذية لمرضى السرطان",
+        "اكل مريض السرطان",
+        "cancer nutrition"
+      ],
+      "category": "oncology",
+      "summary": "التغذية أثناء العلاج بتساعد في الحفاظ على الطاقة والوزن.",
+      "details": "احتياجات الأكل والسوائل بتختلف حسب العلاج والأعراض، وممكن يساعد اختصاصي التغذية في وضع خطة مناسبة.",
+      "limitations": "مفيش نظام غذائي واحد مناسب لكل المرضى أو مثبت إنه يعالج السرطان.",
+      "questionsForDoctor": [],
+      "source": {
+        "organization": "National Cancer Institute",
+        "title": "Nutrition during cancer treatment",
+        "url": "https://www.cancer.gov/about-cancer/treatment/side-effects/nutrition"
+      },
+      "reviewStatus": "pending_medical_review",
+      "reviewedBy": null,
+      "reviewedAt": null
+    }
+  ]
+}

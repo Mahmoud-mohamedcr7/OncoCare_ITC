@@ -1,0 +1,5 @@
+const test=require('node:test');const assert=require('node:assert/strict');const {runDemo}=require('../demo/generativeRag');
+test('synthetic generation receives retrieved facts and attaches fixed source',async()=>{const r=await runDemo('ما معنى العينة الزرقاء',{model:async p=>{assert.match(p,/عنصر وهمي/);return 'العينة الزرقاء عنصر وهمي.'}});assert.equal(r.status,'synthetic_demo_unverified');assert.equal(r.source.title,'Synthetic developer fixture');assert.equal(r.grounding.length,3);});
+test('unknown question never calls generator',async()=>{let called=false;const r=await runDemo('What is HGB?',{model:async()=>{called=true;}});assert.equal(called,false);assert.equal(r.answer,null);});
+test('model failure is safe',async()=>{const r=await runDemo('blue sample',{model:async()=>{throw Error('offline')}});assert.equal(r.status,'generation_unavailable');assert.equal(r.answer,null);});
+test('empty model output rejected',async()=>{const r=await runDemo('blue sample',{model:async()=>''});assert.equal(r.status,'generation_unavailable');});
