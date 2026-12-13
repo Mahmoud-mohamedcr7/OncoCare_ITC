@@ -1,5 +1,7 @@
-const { retrieveQuestion } = require("./knowledge/questionRetrieval");
+﻿const { retrieveQuestion } = require("./knowledge/questionRetrieval");
 const express = require("express");
+const path = require("node:path");
+const fs = require("node:fs");
 const cors = require("cors");
 const multer = require("multer");
 
@@ -13,7 +15,7 @@ const {
 } = require("./knowledge/reportParser");
 
 const app = express();
-const PORT = 5000;
+const PORT = Number(process.env.PORT || 5000);
 
 const MODEL = "qwen3-vl:2b-instruct";
 const OLLAMA_URL = "http://127.0.0.1:11434/api/generate";
@@ -81,9 +83,7 @@ async function callOllama(prompt, images = []) {
 }
 
 // Home route
-app.get("/", (req, res) => {
-  res.send("OncoCare AI Backend is working!");
-});
+app.get("/api/health", (req, res) => res.json({status:"ok"}));
 
 // Test AI connection
 app.get("/api/test-ai", async (req, res) => {
@@ -330,6 +330,21 @@ const education = await retrieveReportEducation(
       error: "Failed to process report explanation",
     });
   }
+});
+
+// Serve the two independent production builds on one origin.
+app.use("/api", (req, res) => res.status(404).json({error:"API route not found"}));
+const patientDist = path.resolve(__dirname, "../dist");
+const homeDist = path.resolve(__dirname, "../frontend/dist");
+app.get(/^\/patient$/, (req, res) => res.redirect("/patient/"));
+app.use("/patient/", express.static(patientDist));
+app.get("/patient/", (req, res) => res.status(503).send("Run npm run build:all first."));
+app.use("/patient", (req, res) => res.status(404).send("Not found"));
+app.use(express.static(homeDist));
+app.get(["/", "/login", "/signup"], (req, res) => {
+  const index = path.join(homeDist, "index.html");
+  if (fs.existsSync(index)) return res.sendFile(index);
+  return res.status(503).send("Run npm run build:all first.");
 });
 
 // Error handling

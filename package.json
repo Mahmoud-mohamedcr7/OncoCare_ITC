@@ -15,7 +15,11 @@
     "setup:all": "npm ci && npm --prefix ai-backend ci && npm --prefix frontend ci && npm --prefix final-project-react-app-aliaa ci",
     "build:all": "npm run build && npm --prefix frontend run build",
     "dev:home": "npm --prefix frontend run dev -- --port 5174 --strictPort",
-    "dev:facilities": "npm --prefix final-project-react-app-aliaa run dev -- --port 5175 --strictPort"
+    "dev:facilities": "npm --prefix final-project-react-app-aliaa run dev -- --port 5175 --strictPort",
+    "start": "npm --prefix ai-backend start",
+    "serve:all": "npm run build:all && npm start",
+    "build:demo": "cross-env VITE_ONCOCARE_REVIEW=1 npm run build:all",
+    "start:demo": "cross-env ONCOCARE_REVIEW=1 npm --prefix ai-backend start"
   },
   "dependencies": {
     "bootstrap": "^5.3.3",

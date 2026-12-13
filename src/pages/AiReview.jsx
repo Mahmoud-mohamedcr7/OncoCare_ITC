@@ -198,7 +198,7 @@ export default function AiReview() {
 
   useEffect(() => { if (feed.current) feed.current.scrollTop = feed.current.scrollHeight; }, [messages, loading, explaining, asking, result, report, error, sentFile]);
   const newChat = () => { if (busy) return; resetReport(); setMessages([]); setDraft(""); setFile(null); setSentFile(""); setError(""); setStep(1); if (picker.current) picker.current.value = ""; };
-  const reviewEnabled = import.meta.env.DEV && import.meta.env.VITE_ONCOCARE_REVIEW === "1";
+  const reviewEnabled = import.meta.env.VITE_ONCOCARE_REVIEW === "1";
   const send = async (e) => {
     e.preventDefault(); if (busy) return;
     if (file && !sentFile) { if (draft.trim()) { setError("أرسل الصورة أولاً دون سؤال، ثم اكتب سؤالك بعد مراجعتها."); return; } await start(); return; }
@@ -469,4 +469,5 @@ export default function AiReview() {
     </section>
   );
 }
+
 

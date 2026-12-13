@@ -80,7 +80,7 @@ export default function Signup() {
     setErrors(er);
     if (Object.keys(er).length === 0) {
       // TODO: هنا هنربط التسجيل بـ supabase
-      window.location.href = "http://localhost:5173/";
+      window.location.href = (import.meta.env.DEV ? "http://localhost:5173/" : "/patient/");
     }
   };
 
