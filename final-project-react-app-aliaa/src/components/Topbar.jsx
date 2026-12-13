@@ -5,6 +5,7 @@ import { useToast } from "../hooks/useToast";
 const roles = [
   { id: "patient", initials: "مأ", avatarClass: "", name: "محمد أحمد السيد", shortName: "محمد أحمد", role: "مريض" },
   { id: "companion", initials: "سم", avatarClass: "sand", name: "سارة محمد أحمد", shortName: "سارة محمد", role: "مرافق" },
+  { id: "doctor", initials: "دأ", avatarClass: "navy", name: "د. أحمد حسن الشافعي", shortName: "د. أحمد حسن", role: "طبيب" },
 ];
 
 export default function Topbar({ onOpenMobileMenu }) {
@@ -185,13 +186,13 @@ export default function Topbar({ onOpenMobileMenu }) {
               className="menu-item text-danger"
               onClick={() => {
                 setUserOpen(false);
-                toast("تم تسجيل الخروج من الأجهزة الأخرى في النموذج التجريبي");
+                window.location.replace(import.meta.env.DEV ? "http://localhost:5174/" : "/");
               }}
             >
               <i className="bi bi-box-arrow-left"></i>
               <span>
                 تسجيل الخروج
-                <small>تسجيل الخروج من الأجهزة الأخرى</small>
+                <small>العودة إلى الصفحة الرئيسية</small>
               </span>
             </button>
           </div>
