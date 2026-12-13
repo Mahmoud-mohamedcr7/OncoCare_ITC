@@ -19,7 +19,8 @@
     "start": "npm --prefix ai-backend start",
     "serve:all": "npm run build:all && npm start",
     "build:demo": "cross-env VITE_ONCOCARE_REVIEW=1 npm run build:all",
-    "start:demo": "cross-env ONCOCARE_REVIEW=1 npm --prefix ai-backend start"
+    "start:demo": "cross-env ONCOCARE_REVIEW=1 npm --prefix ai-backend start",
+    "build:vercel": "npm run build:all && node scripts/build-vercel.mjs"
   },
   "dependencies": {
     "bootstrap": "^5.3.3",

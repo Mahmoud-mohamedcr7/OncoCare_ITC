@@ -1,0 +1,11 @@
+﻿{
+  "framework": null,
+  "installCommand": "npm ci && npm --prefix frontend ci",
+  "buildCommand": "npm run build:vercel",
+  "outputDirectory": "vercel-output",
+  "rewrites": [
+    { "source": "/login", "destination": "/index.html" },
+    { "source": "/signup", "destination": "/index.html" },
+    { "source": "/patient", "destination": "/patient/index.html" }
+  ]
+}

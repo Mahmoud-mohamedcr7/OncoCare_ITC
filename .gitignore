@@ -6,3 +6,8 @@ dist/
 *.log
 *.before-*
 *.backup*
+.vercel
+.env*
+
+vercel-output/
+.vercel/
