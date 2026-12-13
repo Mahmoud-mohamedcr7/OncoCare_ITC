@@ -1,4 +1,4 @@
-{
+﻿{
   "framework": null,
   "installCommand": "npm ci && npm --prefix frontend ci && npm --prefix ai-backend ci",
   "buildCommand": "npm run build:vercel",
@@ -22,9 +22,10 @@
     }
   ],
   "functions": {
-    "api/gateway.cjs": {
+    "api/gateway.js": {
       "maxDuration": 60,
       "includeFiles": "ai-backend/knowledge/**"
     }
   }
 }
+
