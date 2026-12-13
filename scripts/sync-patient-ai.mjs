@@ -1,0 +1,15 @@
+import { readFileSync, writeFileSync, mkdirSync, copyFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import { resolve } from 'node:path';
+const root = fileURLToPath(new URL('../', import.meta.url));
+const out = resolve(root, 'final-project-react-app-aliaa/src/generated-ai');
+mkdirSync(out, {recursive:true});
+let jsx = readFileSync(resolve(root,'src/pages/AiReview.jsx'),'utf8');
+jsx = jsx.replace('../components/ui','./ui.js').replace('import { useCare } from "../context/CareContext.jsx";', 'import { useToast } from "../hooks/useToast";').replace('const s = useCare();','const s = { toast: useToast() };');
+if (jsx.includes('useCare')) throw Error('AI adapter needs updating');
+writeFileSync(resolve(out,'AiReview.jsx'),jsx);
+for (const name of ['Icon','Card','Note','Checks']) copyFileSync(resolve(root,`src/components/ui/${name}.jsx`),resolve(out,`${name}.jsx`));
+writeFileSync(resolve(out,'ui.js'), ['Icon','Card','Note','Checks'].map(n=>`export { ${n} } from "./${n}.jsx";`).join('\n'));
+let css=readFileSync(resolve(root,'src/pages/AiReview.css'),'utf8');
+css += `\n.ai-chat { --soft:#eef2f8; --shadow:0 8px 24px #17203a12; --red:#d9261c; --ink:#17203a; --line:#e2e7ef; }\n.ai-chat.oc-card { background:white; border:1px solid var(--line); border-radius:18px; }\n.ai-chat .ibox { width:46px;height:46px;display:grid;place-items:center;border-radius:14px;flex:none;background:#eef2f8; }\n.ai-chat .ibox.red { background:#fde8e6;color:var(--red); }\n.ai-chat .btn-red { background:var(--red);color:white; }\n.ai-chat .note { display:flex;gap:12px;padding:14px;border-radius:12px;background:#eef2f8; }\n.ai-chat .note.red { background:#fdf0ee;color:#8f1d16; }\n.ai-chat .note.amber { background:#fff8e6;color:#7a5200; }\n`;
+writeFileSync(resolve(out,'AiReview.css'),css);

@@ -1,4 +1,3 @@
-import { Link } from "react-router-dom";
 import EmergencyNotice from "../components/EmergencyNotice";
 import PageHeader from "../components/PageHeader";
 import { useDocumentTitle } from "../hooks/useDocumentTitle";
@@ -131,9 +130,7 @@ export default function MedicationsPage() {
           إذا كانت الجرعة أو تعليماتها غير واضحة، اسأل فريق الرعاية قبل اتخاذ أي إجراء. تسجيل
           الجرعة لا يغيّر الخطة العلاجية ولا يستبدل الوصفة.
         </p>
-        <Link className="btn-outline-care" to="/messages">
-          <i className="bi bi-chat"></i> اسأل فريق الرعاية
-        </Link>
+        
       </div>
 
       <EmergencyNotice />

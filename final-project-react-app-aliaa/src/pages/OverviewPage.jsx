@@ -273,9 +273,7 @@ export default function OverviewPage() {
               <span className="badge-soft blue">مرافقة</span>
             </div>
 
-            <Link className="btn-outline-care mt-2" to="/messages">
-              <i className="bi bi-chat"></i> تواصل مع فريقك
-            </Link>
+            
           </div>
         </div>
       </section>

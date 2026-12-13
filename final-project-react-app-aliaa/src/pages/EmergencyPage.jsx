@@ -1,19 +1,9 @@
-import { useState } from "react";
-import { Link } from "react-router-dom";
 import EmergencyNotice from "../components/EmergencyNotice";
 import PageHeader from "../components/PageHeader";
-import { useToast } from "../hooks/useToast";
 import { useDocumentTitle } from "../hooks/useDocumentTitle";
 
 export default function EmergencyPage() {
   useDocumentTitle("الطوارئ | OncoCare");
-  const toast = useToast();
-  const [alertSent, setAlertSent] = useState(false);
-
-  const handleAlert = () => {
-    setAlertSent(true);
-    toast("تم تسجيل التنبيه ذي الأولوية العالية للطبيب في النموذج التجريبي");
-  };
 
   return (
     <>
@@ -91,37 +81,12 @@ export default function EmergencyPage() {
             </div>
 
             <p className="text-muted">
-              إذا لم تكن الحالة طارئة لكنك تحتاج إلى توجيه من الفريق، أرسل رسالة من خلال التطبيق.
+              إذا لم تكن الحالة طارئة، تواصل مع فريق الرعاية عبر المرافق أو وسائل الاتصال المعتادة.
             </p>
 
-            <Link className="btn-outline-care" to="/messages">
-              <i className="bi bi-chat"></i> فتح الرسائل
-            </Link>
+            
 
-            <div className="alert-row">
-              <small className="text-muted">تنبيه للفريق عبر النموذج</small>
-              <button
-                className="btn-care"
-                id="alertBtn"
-                type="button"
-                disabled={alertSent}
-                onClick={handleAlert}
-              >
-                {alertSent ? (
-                  <>
-                    <i className="bi bi-check2"></i> تم تسجيل التنبيه
-                  </>
-                ) : (
-                  <>
-                    <i className="bi bi-send"></i> إرسال تنبيه للفريق
-                  </>
-                )}
-              </button>
-            </div>
 
-            <small className={`text-muted mt-2${alertSent ? " d-block" : " d-none"}`} id="alertNote">
-              سُجّل التنبيه في صندوق الرسائل التجريبي. للحالات الطارئة اتصل بالإسعاف 123.
-            </small>
           </div>
         </div>
       </div>

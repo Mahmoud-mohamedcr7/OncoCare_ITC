@@ -41,7 +41,7 @@ export default function Login() {
   };
 
   const demo = (role) => {
-    if (role === "patient" || role === "companion") window.location.href = (import.meta.env.DEV ? "http://localhost:5173/" : "/patient/");
+    if (role === "patient" || role === "companion") window.location.href = (role === "patient" ? (import.meta.env.DEV ? "http://localhost:5175/" : "/patient/") : (import.meta.env.DEV ? "http://localhost:5173/" : "/caregiver/"));
   };
 
   return (

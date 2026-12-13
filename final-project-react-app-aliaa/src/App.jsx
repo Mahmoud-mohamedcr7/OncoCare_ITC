@@ -8,7 +8,6 @@ import CareTeamPage from "./pages/CareTeamPage";
 import EmergencyPage from "./pages/EmergencyPage";
 import IndexModelPage from "./pages/IndexModelPage";
 import MedicationsPage from "./pages/MedicationsPage";
-import MessagesPage from "./pages/MessagesPage";
 import NotificationsPage from "./pages/NotificationsPage";
 import OverviewPage from "./pages/OverviewPage";
 import RecordsPage from "./pages/RecordsPage";
@@ -19,7 +18,7 @@ import TreatmentPage from "./pages/TreatmentPage";
 
 export default function App() {
   return (
-    <BrowserRouter>
+    <BrowserRouter basename={import.meta.env.BASE_URL}>
       <ToastProvider>
         <Layout>
           <Routes>
@@ -50,8 +49,6 @@ export default function App() {
             <Route path="/care-team" element={<CareTeamPage />} />
             <Route path="/care-team.html" element={<CareTeamPage />} />
 
-            <Route path="/messages" element={<MessagesPage />} />
-            <Route path="/messages.html" element={<MessagesPage />} />
 
             <Route path="/notifications" element={<NotificationsPage />} />
             <Route path="/notifications.html" element={<NotificationsPage />} />

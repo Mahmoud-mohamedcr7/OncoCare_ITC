@@ -1,7 +1,7 @@
-import react from '@vitejs/plugin-react'
-import { defineConfig } from 'vite'
-
-// https://vite.dev/config/
-export default defineConfig({
+import react from '@vitejs/plugin-react';
+import { defineConfig } from 'vite';
+export default defineConfig(({ command }) => ({
+  base: command === 'build' ? '/patient/' : '/',
   plugins: [react()],
-})
+  server: { port: 5175, strictPort: true, proxy: { '/api': { target: 'http://127.0.0.1:5000', changeOrigin: true, timeout: 600000, proxyTimeout: 600000 } } }
+}));

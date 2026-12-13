@@ -64,6 +64,7 @@ export default function RecordsPage() {
   const handleFileChange = (e) => {
     const file = e.target.files?.[0];
     if (!file) return;
+    if (!/\.(pdf|png|jpe?g|txt)$/i.test(file.name) || file.size < 1 || file.size > 5 * 1024 * 1024) { e.target.value = ""; return toast("اختر PDF أو صورة أو نصاً بحجم لا يتجاوز 5 MB"); }
 
     const today = new Date().toLocaleDateString("ar-EG", {
       day: "numeric",
@@ -121,7 +122,7 @@ export default function RecordsPage() {
           >
             <i className="bi bi-upload"></i> رفع ملف
           </button>
-          <input ref={fileInputRef} type="file" id="fileInput" hidden onChange={handleFileChange} />
+          <input ref={fileInputRef} type="file" accept=".pdf,.png,.jpg,.jpeg,.txt" id="fileInput" hidden onChange={handleFileChange} />
         </div>
 
         <div className="row g-3 align-items-end mb-2">

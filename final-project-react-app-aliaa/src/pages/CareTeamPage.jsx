@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
 import EmergencyNotice from "../components/EmergencyNotice";
 import PageHeader from "../components/PageHeader";
 import { useToast } from "../hooks/useToast";
@@ -56,9 +55,7 @@ export default function CareTeamPage() {
             <small>صلاحية متابعة الخطة والمواعيد والرسائل</small>
           </div>
           <span className="badge-soft green">فريق طبي</span>
-          <Link className="icon-btn" to="/messages" aria-label="مراسلة الطبيب">
-            <i className="bi bi-chat"></i>
-          </Link>
+          
         </div>
 
         <div className="list-row">
@@ -142,9 +139,7 @@ export default function CareTeamPage() {
             <h3>المساعدة والتواصل</h3>
           </div>
         </div>
-        <Link className="btn-outline-care" to="/messages">
-          <i className="bi bi-chat"></i> مراسلة فريق الرعاية
-        </Link>
+        
       </div>
 
       <EmergencyNotice />

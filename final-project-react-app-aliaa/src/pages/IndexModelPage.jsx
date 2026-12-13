@@ -31,7 +31,6 @@ const groups = [
     pages: [
       { name: "السجلات الطبية", path: "records.html", to: "/records" },
       { name: "المساعد الذكي", path: "assistant.html", to: "/assistant" },
-      { name: "الرسائل", path: "messages.html", to: "/messages" },
       { name: "فريق الرعاية", path: "care-team.html", to: "/care-team" },
       { name: "الإشعارات", path: "notifications.html", to: "/notifications" },
     ],

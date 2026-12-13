@@ -364,14 +364,22 @@ const education = await retrieveReportEducation(
   }
 });
 
-// Serve the two independent production builds on one origin.
+// Serve independent role dashboards on one origin.
 app.use("/api", (req, res) => res.status(404).json({error:"API route not found"}));
-const patientDist = path.resolve(__dirname, "../dist");
 const homeDist = path.resolve(__dirname, "../frontend/dist");
+const patientDist = path.resolve(__dirname, "../final-project-react-app-aliaa/dist");
+const caregiverDist = path.resolve(__dirname, "../dist");
 app.get(/^\/patient$/, (req, res) => res.redirect("/patient/"));
+app.get(/^\/caregiver$/, (req, res) => res.redirect("/caregiver/"));
 app.use("/patient/", express.static(patientDist));
-app.get("/patient/", (req, res) => res.status(503).send("Run npm run build:all first."));
-app.use("/patient", (req, res) => res.status(404).send("Not found"));
+app.use("/caregiver/", express.static(caregiverDist));
+const patientRoutes = ["", "index.html", "treatment", "medications", "appointments", "symptoms", "records", "assistant", "emergency", "care-team", "notifications", "index-model", "activity", "reminders", "settings", "messages"];
+app.get(patientRoutes.flatMap(r => r && !r.endsWith(".html") ? ["/patient/"+r, "/patient/"+r+".html"] : ["/patient/"+r]), (req,res) => {
+  const index = path.join(patientDist,"index.html");
+  return fs.existsSync(index) ? res.sendFile(index) : res.status(503).send("Run npm run build:all first.");
+});
+app.get("/caregiver/", (req,res) => res.status(503).send("Run npm run build:all first."));
+app.use(["/patient", "/caregiver"], (req,res) => res.status(404).send("Not found"));
 app.use(express.static(homeDist));
 app.get(["/", "/login", "/signup"], (req, res) => {
   const index = path.join(homeDist, "index.html");

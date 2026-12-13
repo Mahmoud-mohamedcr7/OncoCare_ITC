@@ -1,6 +1,6 @@
 {
   "framework": null,
-  "installCommand": "npm ci && npm --prefix frontend ci && npm --prefix ai-backend ci",
+  "installCommand": "npm ci && npm --prefix frontend ci && npm --prefix ai-backend ci && npm --prefix final-project-react-app-aliaa ci",
   "buildCommand": "npm run build:vercel",
   "outputDirectory": "vercel-output",
   "rewrites": [
@@ -19,6 +19,130 @@
     {
       "source": "/patient",
       "destination": "/patient/index.html"
+    },
+    {
+      "source": "/caregiver",
+      "destination": "/caregiver/index.html"
+    },
+    {
+      "source": "/caregiver/",
+      "destination": "/caregiver/index.html"
+    },
+    {
+      "source": "/patient/index.html",
+      "destination": "/patient/index.html"
+    },
+    {
+      "source": "/patient/treatment",
+      "destination": "/patient/index.html"
+    },
+    {
+      "source": "/patient/treatment.html",
+      "destination": "/patient/index.html"
+    },
+    {
+      "source": "/patient/medications",
+      "destination": "/patient/index.html"
+    },
+    {
+      "source": "/patient/medications.html",
+      "destination": "/patient/index.html"
+    },
+    {
+      "source": "/patient/appointments",
+      "destination": "/patient/index.html"
+    },
+    {
+      "source": "/patient/appointments.html",
+      "destination": "/patient/index.html"
+    },
+    {
+      "source": "/patient/symptoms",
+      "destination": "/patient/index.html"
+    },
+    {
+      "source": "/patient/symptoms.html",
+      "destination": "/patient/index.html"
+    },
+    {
+      "source": "/patient/records",
+      "destination": "/patient/index.html"
+    },
+    {
+      "source": "/patient/records.html",
+      "destination": "/patient/index.html"
+    },
+    {
+      "source": "/patient/assistant",
+      "destination": "/patient/index.html"
+    },
+    {
+      "source": "/patient/assistant.html",
+      "destination": "/patient/index.html"
+    },
+    {
+      "source": "/patient/emergency",
+      "destination": "/patient/index.html"
+    },
+    {
+      "source": "/patient/emergency.html",
+      "destination": "/patient/index.html"
+    },
+    {
+      "source": "/patient/care-team",
+      "destination": "/patient/index.html"
+    },
+    {
+      "source": "/patient/care-team.html",
+      "destination": "/patient/index.html"
+    },
+    {
+      "source": "/patient/notifications",
+      "destination": "/patient/index.html"
+    },
+    {
+      "source": "/patient/notifications.html",
+      "destination": "/patient/index.html"
+    },
+    {
+      "source": "/patient/index-model",
+      "destination": "/patient/index.html"
+    },
+    {
+      "source": "/patient/index-model.html",
+      "destination": "/patient/index.html"
+    },
+    {
+      "source": "/patient/activity",
+      "destination": "/patient/index.html"
+    },
+    {
+      "source": "/patient/activity.html",
+      "destination": "/patient/index.html"
+    },
+    {
+      "source": "/patient/reminders",
+      "destination": "/patient/index.html"
+    },
+    {
+      "source": "/patient/reminders.html",
+      "destination": "/patient/index.html"
+    },
+    {
+      "source": "/patient/settings",
+      "destination": "/patient/index.html"
+    },
+    {
+      "source": "/patient/settings.html",
+      "destination": "/patient/index.html"
+    },
+    {
+      "source": "/patient/messages",
+      "destination": "/patient/index.html"
+    },
+    {
+      "source": "/patient/messages.html",
+      "destination": "/patient/index.html"
     }
   ],
   "functions": {
@@ -28,4 +152,3 @@
     }
   }
 }
-

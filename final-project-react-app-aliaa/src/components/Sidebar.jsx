@@ -15,7 +15,6 @@ const navItems = [
   { to: "/assistant", aliases: ["/assistant.html"], icon: "bi-stars", label: "المساعد الذكي" },
   { to: "/emergency", aliases: ["/emergency.html"], icon: "bi-shield-check", label: "الطوارئ" },
   { to: "/care-team", aliases: ["/care-team.html"], icon: "bi-people", label: "فريق الرعاية" },
-  { to: "/messages", aliases: ["/messages.html"], icon: "bi-chat-square", label: "الرسائل" },
   { to: "/notifications", aliases: ["/notifications.html"], icon: "bi-bell", label: "الإشعارات" },
   { to: "/index-model", aliases: ["/index-model.html"], icon: "bi-grid", label: "فهرس النموذج" },
 ];

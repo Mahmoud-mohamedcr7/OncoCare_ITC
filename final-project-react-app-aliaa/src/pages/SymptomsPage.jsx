@@ -46,6 +46,7 @@ export default function SymptomsPage() {
   const handleSubmit = (e) => {
     e.preventDefault();
     const level = Number(symRange);
+    if (!Number.isInteger(level) || level < 1 || level > 10 || symNote.length > 1000 || !["إرهاق", "غثيان", "ألم", "فقدان شهية", "صداع", "دوخة", "صعوبة النوم"].includes(symName) || !["جيد", "عادي", "متعب", "قلق"].includes(symFeeling)) return toast("راجع بيانات الأعراض");
     const trimmedNote = symNote.trim();
     const time = new Date().toLocaleTimeString("ar-EG", { hour: "numeric", minute: "2-digit" });
 
@@ -150,7 +151,7 @@ export default function SymptomsPage() {
         <label className="form-label mt-3" htmlFor="symNote">
           ملاحظة للفريق (اختياري)
         </label>
-        <textarea
+        <textarea maxLength={1000}
           className="form-control care-input"
           id="symNote"
           rows="3"

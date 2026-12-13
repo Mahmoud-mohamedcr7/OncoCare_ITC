@@ -67,6 +67,7 @@ export default function AppointmentsPage() {
   const handleSubmit = (e) => {
     e.preventDefault();
     const when = new Date(`${date}T${time}`);
+    if (!date || !time || !Number.isFinite(when.getTime()) || when <= new Date() || !["استشارة متابعة", "تحاليل دم", "جلسة علاج", "مراجعة نتائج", "موعد مع فريق الرعاية"].includes(visitType)) return toast("اختر موعداً مستقبلياً ونوع زيارة صحيحاً");
     const dateText = when.toLocaleDateString("ar-EG", {
       day: "numeric",
       month: "long",

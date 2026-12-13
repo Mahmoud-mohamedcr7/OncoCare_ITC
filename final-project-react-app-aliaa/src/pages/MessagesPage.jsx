@@ -64,7 +64,8 @@ export default function MessagesPage() {
   const handleSubmit = (e) => {
     e.preventDefault();
     const body = text.trim();
-    if (!body) {
+    if (!body || body.length > 2000) {
+      toast("أدخل رسالة من 1 إلى 2000 حرف");
       textRef.current?.focus();
       return;
     }
@@ -150,7 +151,7 @@ export default function MessagesPage() {
         <label className="form-label mt-3" htmlFor="msgText">
           رسالتك
         </label>
-        <textarea
+        <textarea maxLength={2000}
           ref={textRef}
           className="form-control care-input"
           id="msgText"
