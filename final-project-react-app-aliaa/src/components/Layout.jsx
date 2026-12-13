@@ -42,7 +42,7 @@ export default function Layout({ children }) {
       <div className="sb-backdrop" id="backdrop" onClick={() => setOpenPath(null)}></div>
       <div className="app-main">
         <Topbar onOpenMobileMenu={() => setOpenPath(pathname)} />
-        <main className="page">{children}</main>
+        <main key={pathname} className="page">{children}</main>
         <Footer />
       </div>
       <div className="demo-pill">

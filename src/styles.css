@@ -102,3 +102,19 @@ h2 { font-weight:700; }
   .hero-card { padding:22px !important; }
 }
 @media (prefers-reduced-motion:reduce) { *,*::before,*::after { animation:none !important; transition:none !important; } }
+
+/* OncoCare: subtle interface motion */
+@keyframes ocMotionEnter { from { opacity: .65; translate: 0 5px; } to { opacity: 1; translate: 0 0; } }
+@media (prefers-reduced-motion: no-preference) {
+  :is(button, .btn):not(:disabled):not([aria-disabled="true"]) { transition: background-color 160ms ease, color 160ms ease, box-shadow 160ms ease, scale 120ms ease; }
+  :is(button, .btn):not(:disabled):not([aria-disabled="true"]):active { scale: .98; }
+  .page-in, .toastb, .oc-chat-bubble, .ai-user, .ai-assistant { animation: ocMotionEnter 220ms ease-out; }
+  .navb { transition: background-color 160ms ease, color 160ms ease, box-shadow 160ms ease; }
+  @media (hover: hover) and (pointer: fine) {
+    :is(.oc-card:not(:has(.ai-compose)), .hero-card) { transition: translate 180ms ease, box-shadow 180ms ease; }
+    :is(.oc-card:not(:has(.ai-compose)), .hero-card):hover { translate: 0 -2px; box-shadow: 0 8px 22px rgba(23,32,58,.10); }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
