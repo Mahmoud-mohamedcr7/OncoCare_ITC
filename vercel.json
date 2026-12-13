@@ -1,11 +1,30 @@
-﻿{
+{
   "framework": null,
-  "installCommand": "npm ci && npm --prefix frontend ci",
+  "installCommand": "npm ci && npm --prefix frontend ci && npm --prefix ai-backend ci",
   "buildCommand": "npm run build:vercel",
   "outputDirectory": "vercel-output",
   "rewrites": [
-    { "source": "/login", "destination": "/index.html" },
-    { "source": "/signup", "destination": "/index.html" },
-    { "source": "/patient", "destination": "/patient/index.html" }
-  ]
+    {
+      "source": "/api/:path*",
+      "destination": "/api/gateway?route=:path*"
+    },
+    {
+      "source": "/login",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/signup",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/patient",
+      "destination": "/patient/index.html"
+    }
+  ],
+  "functions": {
+    "api/gateway.cjs": {
+      "maxDuration": 60,
+      "includeFiles": "ai-backend/knowledge/**"
+    }
+  }
 }

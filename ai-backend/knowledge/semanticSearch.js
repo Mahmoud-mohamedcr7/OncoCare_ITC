@@ -65,6 +65,12 @@ async function createEmbeddings(texts) {
     throw new Error("Invalid embedding input");
   }
 
+  const cloud = require("./cloudProvider");
+  if (cloud.enabled()) {
+    const vectors = await cloud.embed(texts);
+    if (!Array.isArray(vectors) || vectors.length !== texts.length || !vectors.every(isValidVector)) throw Error("Invalid cloud embeddings");
+    return vectors;
+  }
   const response = await fetch(
     `${OLLAMA_URL}/api/embed`,
     {

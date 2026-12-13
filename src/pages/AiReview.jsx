@@ -62,9 +62,9 @@ export default function AiReview() {
       return;
     }
 
-    if (selectedFile.size > 5 * 1024 * 1024) {
+    if (selectedFile.size > 4 * 1024 * 1024) {
       setFile(null);
-      setError("حجم الصورة يجب ألا يتجاوز 5 ميجابايت.");
+      setError("حجم الصورة يجب ألا يتجاوز 4 ميجابايت.");
       e.target.value = "";
       return;
     }
@@ -463,7 +463,7 @@ export default function AiReview() {
       <form className="ai-compose" onSubmit={send}>
         {file && !sentFile && <div className="ai-attachment"><Icon n="file-earmark-image"/> {file.name}<button type="button" className="btn btn-sm" onClick={()=>{setFile(null); if(picker.current)picker.current.value="";}} disabled={busy} aria-label="إزالة المرفق"><Icon n="x-lg"/></button></div>}
         <textarea rows={2} maxLength={2000} value={draft} onChange={e=>setDraft(e.target.value)} disabled={busy} placeholder="اكتب سؤالك أو أرفق صورة تقرير…" aria-label="رسالة" />
-        <div className="ai-actions"><input ref={picker} type="file" accept=".jpg,.jpeg,.png" hidden onChange={handleFileChange} disabled={busy || Boolean(sentFile)}/><button type="button" className="btn btn-outline-secondary" disabled={busy || Boolean(sentFile)} onClick={()=>picker.current?.click()}><Icon n="paperclip"/> إرفاق صورة</button><small className="text-secondary">JPG / PNG · 5 MB</small><button type="submit" className="btn btn-red ms-auto" disabled={busy || (!draft.trim() && (!file || Boolean(sentFile)))}><Icon n="arrow-up"/> إرسال</button></div>
+        <div className="ai-actions"><input ref={picker} type="file" accept=".jpg,.jpeg,.png" hidden onChange={handleFileChange} disabled={busy || Boolean(sentFile)}/><button type="button" className="btn btn-outline-secondary" disabled={busy || Boolean(sentFile)} onClick={()=>picker.current?.click()}><Icon n="paperclip"/> إرفاق صورة</button><small className="text-secondary">JPG / PNG · 4 MB</small><button type="submit" className="btn btn-red ms-auto" disabled={busy || (!draft.trim() && (!file || Boolean(sentFile)))}><Icon n="arrow-up"/> إرسال</button></div>
       </form>
       <div className="ai-footer">نسخة تجريبية — معلومات طبية غير مراجعة، للتثقيف فقط — لا ترفع بيانات مرضى حقيقية. لا تشخيص أو وصفة أو تعديل جرعات. في الطوارئ اتصل بالإسعاف 123.</div>
     </section>

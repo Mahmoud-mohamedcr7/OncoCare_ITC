@@ -1,4 +1,4 @@
-﻿const { retrieveQuestion } = require("./knowledge/questionRetrieval");
+const { retrieveQuestion } = require("./knowledge/questionRetrieval");
 const express = require("express");
 const path = require("node:path");
 const fs = require("node:fs");
@@ -14,6 +14,7 @@ const {
   parseReport,
 } = require("./knowledge/reportParser");
 
+const cloud = require("./knowledge/cloudProvider");
 const app = express();
 const PORT = Number(process.env.PORT || 5000);
 
@@ -22,13 +23,43 @@ const OLLAMA_URL = "http://127.0.0.1:11434/api/generate";
 
 // Middleware
 app.use(cors({ origin: "http://localhost:5173" }));
+// Public demo rate limiting (per server instance).
+const usage = new Map();
+
+app.use('/api', (req, res, next) => {
+  if (!process.env.VERCEL) return next();
+
+  if (req.path === '/health') return next();
+
+  if (req.path === '/demo/rag') {
+    return res.status(403).json({error:'Private demo disabled'});
+  }
+
+  const now = Date.now();
+  const ip = String(req.headers['x-vercel-forwarded-for'] || req.socket.remoteAddress || 'unknown');
+
+  for (const [key, entry] of usage) {
+    if (now >= entry.reset) usage.delete(key);
+  }
+
+  const entry = usage.get(ip) || {count:0, reset:now+3600000};
+
+  if (entry.count >= 30 || (!usage.has(ip) && usage.size >= 10000)) {
+    return res.status(429).json({error:'Request limit reached. Try again later.'});
+  }
+
+  entry.count++;
+  usage.set(ip, entry);
+  next();
+});
+
 app.use(express.json({ limit: "1mb" }));
 
 // Image upload configuration
 const upload = multer({
   storage: multer.memoryStorage(),
   limits: {
-    fileSize: 5 * 1024 * 1024,
+    fileSize: 4 * 1024 * 1024,
   },
   fileFilter: (req, file, cb) => {
     const allowedTypes = ["image/jpeg", "image/png"];
@@ -43,6 +74,7 @@ const upload = multer({
 
 // Communicate with local Ollama
 async function callOllama(prompt, images = []) {
+  if (cloud.enabled()) return cloud.generate(prompt, images);
   const response = await fetch(OLLAMA_URL, {
     method: "POST",
     signal: AbortSignal.timeout(180000),
@@ -122,7 +154,7 @@ app.post("/api/chat", async (req, res) => {
     }
 
     if ((req.body.previous != null && (typeof req.body.previous !== "string" || req.body.previous.length > 2000)) || (req.body.review !== undefined && typeof req.body.review !== "boolean")) return res.status(400).json({error:"Invalid chat context"});
-    const result = await require("./knowledge/assistant").answerQuestion(message,{review:process.env.ONCOCARE_REVIEW === "1" && req.body.review === true,previous:req.body.previous});
+    const result = await require("./knowledge/assistant").answerQuestion(message,{review:!process.env.VERCEL && process.env.ONCOCARE_REVIEW === "1" && req.body.review === true,previous:req.body.previous});
     return res.json({...result, message: result.status === "needs_medical_review" ? "Medical AI chat is in development and is not available for patient use." : "Educational definitions only; consult your clinician for personal questions."});
   } catch (error) {
     console.error("CHAT ERROR:", error.message);
@@ -361,8 +393,10 @@ app.use((err, req, res, next) => {
 });
 
 // Start server
-app.listen(PORT, "127.0.0.1", () => {
+if (require.main === module) app.listen(PORT, "127.0.0.1", () => {
   console.log(
     `OncoCare AI Backend running at http://localhost:${PORT}`
   );
 });
+
+module.exports = app;

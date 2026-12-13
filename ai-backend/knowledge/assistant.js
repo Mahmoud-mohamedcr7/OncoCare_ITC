@@ -6,7 +6,7 @@ const {retrieveQuestion}=require('./questionRetrieval');
 const {semanticSearch}=require('./semanticSearch');
 const ar=q=>/[\u0600-\u06ff]/u.test(q);
 const personal=q=>/\d|جرع|دواء اخد|اخد ايه|حالتي|عندي|نتيجتي|هل انا|تشخيص|dose|dosage|my (result|symptom|cancer|blood)|should i|diagnos|prescrib|treatment for me/i.test(q);
-async function generate(prompt){const r=await fetch('http://127.0.0.1:11434/api/generate',{method:'POST',headers:{'Content-Type':'application/json'},signal:AbortSignal.timeout(180000),body:JSON.stringify({model:'qwen3-vl:2b-instruct',prompt,stream:false,options:{temperature:0,num_predict:350}})});if(!r.ok)throw Error('model unavailable');const d=await r.json();if(d.done_reason==='length'||typeof d.response!=='string'||!d.response.trim())throw Error('invalid output');return d.response.trim();}
+async function generate(prompt){const cloud=require("./cloudProvider");if(cloud.enabled())return cloud.generate(prompt);const r=await fetch('http://127.0.0.1:11434/api/generate',{method:'POST',headers:{'Content-Type':'application/json'},signal:AbortSignal.timeout(180000),body:JSON.stringify({model:'qwen3-vl:2b-instruct',prompt,stream:false,options:{temperature:0,num_predict:350}})});if(!r.ok)throw Error('model unavailable');const d=await r.json();if(d.done_reason==='length'||typeof d.response!=='string'||!d.response.trim())throw Error('invalid output');return d.response.trim();}
 async function answerQuestion(q,{review=false,model=generate,load=loadKnowledgeBase,previous='',search=semanticSearch}={}){
  const direct=siteHelp(q);if(direct)return direct;
  const n=normalizeText(q);
