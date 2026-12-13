@@ -1,0 +1,348 @@
+const { retrieveQuestion } = require("./knowledge/questionRetrieval");
+const express = require("express");
+const cors = require("cors");
+const multer = require("multer");
+
+// Local medical knowledge modules
+const {
+  retrieveReportEducation,
+} = require("./knowledge/hybridRetrieval");
+
+const {
+  parseReport,
+} = require("./knowledge/reportParser");
+
+const app = express();
+const PORT = 5000;
+
+const MODEL = "qwen3-vl:2b-instruct";
+const OLLAMA_URL = "http://127.0.0.1:11434/api/generate";
+
+// Middleware
+app.use(cors({ origin: "http://localhost:5173" }));
+app.use(express.json({ limit: "1mb" }));
+
+// Image upload configuration
+const upload = multer({
+  storage: multer.memoryStorage(),
+  limits: {
+    fileSize: 5 * 1024 * 1024,
+  },
+  fileFilter: (req, file, cb) => {
+    const allowedTypes = ["image/jpeg", "image/png"];
+
+    if (allowedTypes.includes(file.mimetype)) {
+      cb(null, true);
+    } else {
+      cb(new Error("Only JPG and PNG images are allowed"));
+    }
+  },
+});
+
+// Communicate with local Ollama
+async function callOllama(prompt, images = []) {
+  const response = await fetch(OLLAMA_URL, {
+    method: "POST",
+    signal: AbortSignal.timeout(180000),
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({
+      model: MODEL,
+      prompt,
+      images,
+      stream: false,
+    }),
+  });
+
+  const rawText = await response.text();
+
+  if (!response.ok) {
+    throw new Error(`Ollama HTTP ${response.status}`);
+  }
+
+  let data;
+
+  try {
+    data = JSON.parse(rawText);
+  } catch {
+    throw new Error("Invalid JSON response from Ollama");
+  }
+
+  if (typeof data.response !== "string") {
+    throw new Error("Invalid response from Ollama");
+  }
+
+  if (data.done_reason === "length" || data.done === false) {
+    throw new Error("Incomplete AI response");
+  }
+
+  return data.response.trim();
+}
+
+// Home route
+app.get("/", (req, res) => {
+  res.send("OncoCare AI Backend is working!");
+});
+
+// Test AI connection
+app.get("/api/test-ai", async (req, res) => {
+  try {
+    const answer = await callOllama(
+      "Reply with a short greeting in Arabic only."
+    );
+
+    res.json({ answer });
+  } catch (error) {
+    console.error("TEST AI ERROR:", error.message);
+
+    res.status(500).json({
+      error: "Failed to communicate with Ollama",
+    });
+  }
+});
+
+app.post("/api/demo/rag", require("./demo/browserDemo").createDemoHandler({enabled:process.env.ONCOCARE_DEMO === "1"}));
+
+// Experimental AI chat
+app.post("/api/chat", async (req, res) => {
+  try {
+    const { message } = req.body || {};
+
+    if (typeof message !== "string" || !message.trim()) {
+      return res.status(400).json({
+        error: "Please enter a message",
+      });
+    }
+
+    if (message.length > 2000) {
+      return res.status(400).json({
+        error: "Message is too long",
+      });
+    }
+
+    const result = await require("./knowledge/assistant").answerQuestion(message,{review:process.env.ONCOCARE_REVIEW === "1" && req.body.review === true,previous:req.body.previous});
+    return res.json({...result, message: result.status === "needs_medical_review" ? "Medical AI chat is in development and is not available for patient use." : "Educational definitions only; consult your clinician for personal questions."});
+  } catch (error) {
+    console.error("CHAT ERROR:", error.message);
+
+    res.status(500).json({
+      error: "Failed to process the question",
+    });
+  }
+});
+
+// Extract text from medical report image
+app.post(
+  "/api/analyze-report",
+  upload.single("image"),
+  async (req, res) => {
+    try {
+      if (!req.file) {
+        return res.status(400).json({
+          error: "Please upload a report image",
+        });
+      }
+
+      console.log(
+        `[analyze-report] type=${req.file.mimetype}, size=${req.file.size}`
+      );
+
+      const imageBase64 = req.file.buffer.toString("base64");
+
+      const prompt = `
+You are an OCR assistant extracting text from a medical report image.
+
+Rules:
+- Extract only clearly visible text.
+- Preserve the original language.
+- Preserve all numbers, units, and negation.
+- Write [unclear] for unreadable text.
+- Do not invent missing information.
+- Do not interpret any medical results.
+- Do not provide diagnoses or treatment recommendations.
+`;
+
+      const extractedText = await callOllama(
+        prompt,
+        [imageBase64]
+      );
+
+      res.json({
+        success: true,
+        extractedText,
+        warning:
+          "AI-extracted text may contain errors. Verify all values against the original image.",
+      });
+    } catch (error) {
+      console.error("ANALYZE REPORT ERROR:", error.message);
+
+      res.status(500).json({
+        error: "Failed to extract report text",
+      });
+    }
+  }
+);
+
+// Structured educational report explanation
+app.post("/api/explain-report", async (req, res) => {
+  try {
+    const { extractedText } = req.body || {};
+
+    if (
+      typeof extractedText !== "string" ||
+      !extractedText.trim()
+    ) {
+      return res.status(400).json({
+        error: "Report text is required",
+      });
+    }
+
+    if (extractedText.length > 10000) {
+      return res.status(400).json({
+        error: "Report text is too long",
+      });
+    }
+
+    // Parse values without generating medical information.
+    const parsedReport = parseReport(extractedText);
+
+    if (!parsedReport.success) {
+      return res.status(400).json({
+        error: "Failed to parse report text",
+      });
+    }
+
+// Retrieve approved educational content.
+// Only recognized report measurements are eligible.
+const education = await retrieveReportEducation(
+  parsedReport
+);
+
+    const results = parsedReport.results;
+
+    const uniqueNames = [
+      ...new Set(
+        results.map((result) => result.arabicName)
+      ),
+    ];
+
+    // Descriptive summary only.
+    // No medical interpretation or diagnosis.
+    let summary;
+
+    if (results.length > 0) {
+      summary =
+        `تم التعرف على ${results.length} قياسات في النص المستخرج، ` +
+        `مرتبطة بالمصطلحات التالية: ${uniqueNames.join("، ")}. ` +
+        "القيم والوحدات تحتاج إلى مراجعة مع صورة التقرير الأصلية.";
+    } else {
+      summary =
+        "لم يتمكن النظام من استخراج قياسات مدعومة بشكل واضح. " +
+        "يرجى مراجعة النص المستخرج مع التقرير الأصلي.";
+    }
+
+    const warnings = [
+      "النص والأرقام المستخرجة بالذكاء الاصطناعي قد تحتوي على أخطاء.",
+      "يجب مراجعة جميع القيم والوحدات مع التقرير الأصلي.",
+      "النظام لا يحدد إذا كانت النتائج طبيعية أو غير طبيعية.",
+      "النظام لا يقدم تشخيصًا أو توصيات علاجية.",
+    ];
+
+    if (parsedReport.unparsedLines.length > 0) {
+      warnings.push(
+        "توجد سطور لم يتمكن النظام من تحليلها بشكل منظم. راجعها مع التقرير الأصلي."
+      );
+    }
+
+    // Only approved educational content may be returned.
+    const approvedEducation =
+      education.status === "educational_only";
+
+    const details = approvedEducation
+      ? education.terms
+      : [];
+
+    if (!approvedEducation) {
+      warnings.push(
+        "الشرح التعليمي الطبي غير متاح حاليًا لحين اعتماده من مختص."
+      );
+    }
+
+    // Questions from approved educational content only.
+    const questionsForDoctor = approvedEducation
+      ? [
+          ...new Set(
+            details.flatMap(
+              (term) => term.questionsForDoctor || []
+            )
+          ),
+        ]
+      : [];
+
+    console.log(
+      `[explain-report] measurements=${results.length}, ` +
+      `unparsed=${parsedReport.unparsedLines.length}, ` +
+      `status=${education.status}`
+    );
+
+    return res.json({
+  success: true,
+  status: education.status,
+  retrievalMode: education.retrievalMode,
+
+  summary,
+
+      results,
+
+      details,
+
+      questionsForDoctor,
+
+      unparsedLines: parsedReport.unparsedLines,
+
+      verificationRequired: true,
+
+      medicalInterpretation: null,
+
+      explanation: approvedEducation
+        ? details
+        : null,
+
+      warnings,
+
+      warning: approvedEducation
+        ? "المعلومات تعليمية فقط وليست تفسيرًا طبيًا شخصيًا."
+        : "الشرح الطبي يحتاج إلى مراجعة مختص قبل عرضه للمرضى.",
+
+      disclaimer:
+        "مساعد OncoCare ليس بديلًا عن الطبيب المعالج.",
+    });
+  } catch (error) {
+    console.error("EXPLAIN REPORT ERROR");
+
+    res.status(500).json({
+      error: "Failed to process report explanation",
+    });
+  }
+});
+
+// Error handling
+app.use((err, req, res, next) => {
+  if (err instanceof multer.MulterError) {
+    return res.status(400).json({
+      error: err.message,
+    });
+  }
+
+  res.status(400).json({
+    error: err.message || "Invalid request",
+  });
+});
+
+// Start server
+app.listen(PORT, "127.0.0.1", () => {
+  console.log(
+    `OncoCare AI Backend running at http://localhost:${PORT}`
+  );
+});
