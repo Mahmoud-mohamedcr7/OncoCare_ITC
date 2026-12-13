@@ -129,7 +129,7 @@ app.get("/api/test-ai", async (req, res) => {
     console.error("TEST AI ERROR:", error.message);
 
     res.status(500).json({
-      error: "Failed to communicate with Ollama",
+      error: "Failed to communicate with AI provider",
     });
   }
 });
@@ -154,7 +154,7 @@ app.post("/api/chat", async (req, res) => {
     }
 
     if ((req.body.previous != null && (typeof req.body.previous !== "string" || req.body.previous.length > 2000)) || (req.body.review !== undefined && typeof req.body.review !== "boolean")) return res.status(400).json({error:"Invalid chat context"});
-    const result = await require("./knowledge/assistant").answerQuestion(message,{review:!process.env.VERCEL && process.env.ONCOCARE_REVIEW === "1" && req.body.review === true,previous:req.body.previous});
+    const result = await require("./knowledge/assistant").answerQuestion(message,{publicEducation:Boolean(process.env.VERCEL) && cloud.enabled(),review:!process.env.VERCEL && process.env.ONCOCARE_REVIEW === "1" && req.body.review === true,previous:req.body.previous});
     return res.json({...result, message: result.status === "needs_medical_review" ? "Medical AI chat is in development and is not available for patient use." : "Educational definitions only; consult your clinician for personal questions."});
   } catch (error) {
     console.error("CHAT ERROR:", error.message);

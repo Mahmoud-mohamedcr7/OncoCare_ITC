@@ -208,7 +208,7 @@ export default function AiReview() {
     try {
       const response = await fetch(`${API_URL}/api/chat`, {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({message:question,review:reviewEnabled,previous:messages.filter(m=>m.role==="user").at(-1)?.text})});
       const data = await response.json(); if (!response.ok) throw new Error("تعذر الاتصال بالمساعد.");
-      const text = ["educational_only", "site_help", "medical_review_draft"].includes(data.status) && typeof data.answer === "string" ? data.answer : data.status === "needs_medical_review" ? "الشرح الطبي في انتظار المراجعة الطبية. لا يتم عرض محتوى غير معتمد." : "لا يتوفر شرح تعليمي معتمد لهذا السؤال. يمكنك سؤال الطبيب أو كتابة اسم مصطلح طبي محدد.";
+      const text = ["educational_only", "site_help", "medical_review_draft", "general_ai_education"].includes(data.status) && typeof data.answer === "string" ? data.answer : data.status === "retrieval_unavailable" ? "خدمة الذكاء الاصطناعي غير متاحة مؤقتًا. حاول مرة أخرى لاحقًا." : data.status === "needs_medical_review" ? "الشرح الطبي في انتظار المراجعة الطبية. لا يتم عرض محتوى غير معتمد." : "لا يتوفر شرح تعليمي معتمد لهذا السؤال. يمكنك سؤال الطبيب أو كتابة اسم مصطلح طبي محدد.";
       await wait;
       setMessages(m => [...m, {role:"assistant", text, synthetic:data.status === "medical_review_draft", sources:data.sources, source:data.status === "site_help" ? data.source?.title : data.status === "educational_only" ? data.terms?.[0]?.source?.title : null}]);
     } catch { await wait; setMessages(m => [...m, {role:"assistant", text:"تعذر الاتصال بالمساعد. حاول مرة أخرى."}]); } finally { setAsking(false); }
