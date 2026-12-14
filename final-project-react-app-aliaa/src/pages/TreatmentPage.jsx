@@ -1,3 +1,4 @@
+import { useDemoData, seeds } from "../shared/store.js";
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import EmergencyNotice from "../components/EmergencyNotice";
@@ -16,6 +17,7 @@ const effectCards = ["الإرهاق", "الغثيان", "الشهية", "الن
 
 export default function TreatmentPage() {
   useDocumentTitle("علاجي | OncoCare");
+  const [plans] = useDemoData("plans", []);
   const [activeTab, setActiveTab] = useState("tabOverview");
 
   return (
@@ -30,6 +32,7 @@ export default function TreatmentPage() {
         </span>
       </div>
 
+      <div className="panel mt-3"><h3>خطط المتابعة المشتركة (تجريبية)</h3>{plans.length?<ul>{plans.map((p,i)=><li key={i}>{p}</li>)}</ul>:<p>لا توجد خطط متابعة جديدة.</p>}</div>
       <div className="panel accent mt-3">
         <div className="panel-head">
           <span className="tile navy">

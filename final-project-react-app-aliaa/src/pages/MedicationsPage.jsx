@@ -1,3 +1,4 @@
+import { useDemoData, seeds } from "../shared/store.js";
 import EmergencyNotice from "../components/EmergencyNotice";
 import PageHeader from "../components/PageHeader";
 import { useDocumentTitle } from "../hooks/useDocumentTitle";
@@ -31,6 +32,8 @@ const medications = [
 
 export default function MedicationsPage() {
   useDocumentTitle("الأدوية | OncoCare");
+  const [rows] = useDemoData("rows", seeds.rows);
+  const medications = rows.filter(r=>r.kind==="dose").map(r=>({name:r.name,dose:r.dose,schedule:`${r.time} · ${r.note}`,recordedBy:r.by||"—",status:r.status}));
 
   return (
     <>
@@ -49,7 +52,7 @@ export default function MedicationsPage() {
           <div className="stat">
             <div>
               <small>تم تسجيلها اليوم</small>
-              <strong>4</strong>
+              <strong>{medications.filter(m=>m.status==="confirmed").length}</strong>
               <small>حسب سجل اليوم</small>
             </div>
             <span className="tile green">
@@ -62,7 +65,7 @@ export default function MedicationsPage() {
           <div className="stat">
             <div>
               <small>تحتاج متابعة</small>
-              <strong>0</strong>
+              <strong>{medications.filter(m=>m.status!=="confirmed").length}</strong>
               <small>راجع التوقيت والتعليمات</small>
             </div>
             <span className="tile amber">
@@ -75,7 +78,7 @@ export default function MedicationsPage() {
           <div className="stat">
             <div>
               <small>إجمالي عناصر الجدول</small>
-              <strong>4</strong>
+              <strong>{medications.length}</strong>
               <small>أدوية مسجلة للخطة</small>
             </div>
             <span className="tile navy">
@@ -108,7 +111,7 @@ export default function MedicationsPage() {
               <small>{med.schedule}</small>
               <small>{med.recordedBy}</small>
             </div>
-            <span className="badge-soft green">تم التناول</span>
+            <span className={`badge-soft ${med.status==="confirmed"?"green":"amber"}`}>{med.status==="confirmed"?"تم التأكيد":"تحتاج متابعة"}</span>
           </div>
         ))}
 

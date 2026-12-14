@@ -6,6 +6,7 @@ export default function Info() {
   const s = useCare();
   return (
     <div className="row g-3">
+      <div className="col-12"><Card title="خطط المتابعة المشتركة (تجريبية)">{s.plans.length ? <ul>{s.plans.map((p,i)=><li key={i}>{p}</li>)}</ul> : <p>لا توجد خطط متابعة جديدة.</p>}</Card></div>
       <div className="col-lg-6">
         <Card icon="people" title="اختيار المريض المفوّض" sub="لا تعرض القائمة إلا المرضى الذين منحوا حسابك موافقة صريحة.">
           <label className="fw-semibold small mb-1">المريض المرتبط</label>

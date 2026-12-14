@@ -8,6 +8,8 @@ export default defineConfig(({ command }) => ({
     port: 5173,
     strictPort: true,
     proxy: {
+      "/doctor/": { target: "http://localhost:5176", changeOrigin: true, ws: true },
+      "/patient/": { target: "http://localhost:5175", changeOrigin: true, ws: true },
       "/api": {
         target: "http://127.0.0.1:5000",
         changeOrigin: true,

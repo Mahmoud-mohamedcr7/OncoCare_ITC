@@ -1,0 +1,15 @@
+:root {
+  --bs-body-bg:#f4f6fa; --bs-body-color:#17203a; --bs-secondary-color:#5b6679;
+  --bs-body-font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;
+  --ink:#17203a; --ink-2:#1f2d55; --red:#d9261c; --canvas:#f4f6fa; --soft:#eef2f8; --line:#e2e7ef;
+  --green:#1f7a4d; --green-bg:#e5f4ec; --blue:#2563a8; --blue-bg:#e6f0fb; --amber:#8a5a00; --amber-bg:#fdf1d8;
+  --shadow:0 1px 2px rgba(23,32,58,.04), 0 10px 28px -14px rgba(23,32,58,.12);
+}
+body { background:var(--canvas); line-height:1.75; }
+h1 { font-size:2rem; font-weight:700; line-height:1.35; letter-spacing:0; }
+h2 { font-weight:700; }
+::selection { background:#cfe0f7; }
+:focus-visible { outline:3px solid #5b9bf0; outline-offset:2px; border-radius:6px; }
+
+
+.logo { width:46px; height:46px; border-radius:14px; background:linear-gradient(135deg,#ee3b30,#c71f16); color:#fff; display:grid; place-items:center; font-size:1.35rem; box-shadow:0 6px 14px -6px rgba(217,38,28,.6); }

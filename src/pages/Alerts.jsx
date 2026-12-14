@@ -7,6 +7,7 @@ export default function Alerts() {
   const P = s.prefs, set = s.setPref;
   return (
     <div className="row g-3">
+      <div className="col-12"><div className="alert alert-info">رسائل الطبيب غير المقروءة: {Math.max(0,s.msgs.filter(m=>!m.me).length-s.careRead)} <button className="btn btn-link" onClick={()=>s.go("chat")}>عرض المحادثة</button></div></div>
       <div className="col-lg-6">
         <Card icon="bell" title={`تنبيهات ملف محمد (${unread} غير مقروء)`} sub="تعرض هذه التنبيهات معلومات شاركها المريض في الملف.">
           {s.alerts.map((a) => (

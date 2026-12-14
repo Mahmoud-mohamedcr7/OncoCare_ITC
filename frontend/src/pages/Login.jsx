@@ -41,7 +41,8 @@ export default function Login() {
   };
 
   const demo = (role) => {
-    if (role === "patient" || role === "companion") window.location.href = (role === "patient" ? (import.meta.env.DEV ? "http://localhost:5175/" : "/patient/") : (import.meta.env.DEV ? "http://localhost:5173/" : "/caregiver/"));
+    if (role === "doctor") window.location.href = import.meta.env.DEV ? "http://localhost:5173/doctor/" : "/doctor/";
+    else if (role === "patient" || role === "companion") window.location.href = (role === "patient" ? (import.meta.env.DEV ? "http://localhost:5173/patient/" : "/patient/") : (import.meta.env.DEV ? "http://localhost:5173/" : "/caregiver/"));
   };
 
   return (
@@ -83,6 +84,7 @@ export default function Login() {
         <div className="demo-btns">
           <button type="button" className="btn btn-line" onClick={() => demo("patient")}>مريض</button>
           <button type="button" className="btn btn-line" onClick={() => demo("companion")}>مرافق</button>
+          <button type="button" className="btn btn-line" onClick={() => demo("doctor")}>طبيب</button>
         </div>
 
         <p className="switch">

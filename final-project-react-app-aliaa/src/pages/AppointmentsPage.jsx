@@ -1,3 +1,4 @@
+import { useDemoData, seeds } from "../shared/store.js";
 import { useEffect, useState } from "react";
 import EmergencyNotice from "../components/EmergencyNotice";
 import PageHeader from "../components/PageHeader";
@@ -35,7 +36,8 @@ export default function AppointmentsPage() {
   useDocumentTitle("المواعيد | OncoCare");
   const toast = useToast();
 
-  const [appointments, setAppointments] = useState(initialAppointments);
+  const [rows, setRows] = useDemoData("rows", seeds.rows);
+  const appointments = rows.filter(r=>r.kind==="appt").map(r=>({id:r.id,title:r.name,when:r.time,details:`${r.by||""} · ${r.note||""}`,status:r.status==="scheduled"?"مؤكد":r.status==="cancelled"?"ملغى":"بانتظار موافقة الطبيب",badgeColor:r.status==="scheduled"?"green":r.status==="cancelled"?"red":"amber"}));
   const [showModal, setShowModal] = useState(false);
   const [visitType, setVisitType] = useState("استشارة متابعة");
   const [date, setDate] = useState("");
@@ -75,15 +77,14 @@ export default function AppointmentsPage() {
     });
     const timeText = when.toLocaleTimeString("ar-EG", { hour: "numeric", minute: "2-digit" });
 
-    setAppointments((prev) => [
+    setRows((prev) => [
       ...prev,
       {
         id: Date.now(),
-        title: visitType,
-        when: `${dateText} · ${timeText}`,
-        details: "د. أحمد حسن الشافعي · بانتظار تحديد المكان",
-        status: "بانتظار موافقة الطبيب",
-        badgeColor: "amber",
+        kind: "appt", name: visitType,
+        time: `${dateText} · ${timeText}`,
+        by: "د. أحمد حسن الشافعي", note: "طلب المريض", dose: "—",
+        status: "awaiting",
       },
     ]);
 

@@ -7,6 +7,7 @@ const validName = v => v.trim().length >= 2 && v.trim().length <= 60 && /^\p{L}[
 const validBirth = v => /^\d{4}-\d{2}-\d{2}$/.test(v) && Number.isFinite(Date.parse(v)) && new Date(v).toISOString().slice(0,10) === v && v >= "1900-01-01" && new Date(v + "T00:00:00") <= new Date();
 
 const accountTypes = [
+  { key: "doctor", icon: HeartPulse, title: "طبيب", text: "متابعة المرضى والمواعيد" },
   { key: "patient", icon: HeartPulse, title: "مريض", text: "تابع خطتك وأعراضك ومواعيدك في مكان واحد" },
   { key: "companion", icon: HeartHandshake, title: "مرافق", text: "ساند شخصاً تحبه بتنسيق آمن وواضح" },
 ];
@@ -80,7 +81,7 @@ export default function Signup() {
     setErrors(er);
     if (Object.keys(er).length === 0) {
       // TODO: هنا هنربط التسجيل بـ supabase
-      window.location.href = (form.role === "patient" ? (import.meta.env.DEV ? "http://localhost:5175/" : "/patient/") : (import.meta.env.DEV ? "http://localhost:5173/" : "/caregiver/"));
+      window.location.href = form.role === "doctor" ? (import.meta.env.DEV ? "http://localhost:5173/doctor/" : "/doctor/") : (form.role === "patient" ? (import.meta.env.DEV ? "http://localhost:5173/patient/" : "/patient/") : (import.meta.env.DEV ? "http://localhost:5173/" : "/caregiver/"));
     }
   };
 

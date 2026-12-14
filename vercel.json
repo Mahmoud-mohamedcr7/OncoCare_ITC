@@ -1,6 +1,6 @@
 {
   "framework": null,
-  "installCommand": "npm ci && npm --prefix frontend ci && npm --prefix ai-backend ci && npm --prefix final-project-react-app-aliaa ci",
+  "installCommand": "npm ci && npm --prefix frontend ci && npm --prefix ai-backend ci && npm --prefix final-project-react-app-aliaa ci && npm --prefix doctor-dashboard install",
   "buildCommand": "npm run build:vercel",
   "outputDirectory": "vercel-output",
   "rewrites": [
@@ -143,6 +143,14 @@
     {
       "source": "/patient/messages.html",
       "destination": "/patient/index.html"
+    },
+    {
+      "source": "/doctor",
+      "destination": "/doctor/index.html"
+    },
+    {
+      "source": "/doctor/",
+      "destination": "/doctor/index.html"
     }
   ],
   "functions": {

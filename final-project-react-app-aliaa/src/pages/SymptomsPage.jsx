@@ -1,3 +1,4 @@
+import { useDemoData, seeds } from "../shared/store.js";
 import { useState } from "react";
 import EmergencyNotice from "../components/EmergencyNotice";
 import PageHeader from "../components/PageHeader";
@@ -39,7 +40,8 @@ export default function SymptomsPage() {
   const [symFeeling, setSymFeeling] = useState("عادي");
   const [symRange, setSymRange] = useState(3);
   const [symNote, setSymNote] = useState("");
-  const [history, setHistory] = useState(initialHistory);
+  const [notes, setNotes] = useDemoData("notes", seeds.notes);
+  const history = notes.map((n,i)=>({id:n.id??i,name:n.syms,meta:`${n.at} · ${n.by}`,detail:n.text,badge:`الشدة ${n.sev}`,percent:({خفيف:30,متوسط:60,شديد:90}[n.sev] ?? (Number.parseInt(n.sev)||0)*10)}));
 
   const fill = ((symRange - 1) / 9) * 100;
 
@@ -50,14 +52,13 @@ export default function SymptomsPage() {
     const trimmedNote = symNote.trim();
     const time = new Date().toLocaleTimeString("ar-EG", { hour: "numeric", minute: "2-digit" });
 
-    setHistory((prev) => [
+    setNotes((prev) => [
       {
         id: Date.now(),
-        name: symName,
-        meta: `اليوم ${time} · سجّله محمد أحمد السيد`,
-        detail: trimmedNote || `الحالة العامة: ${symFeeling}`,
-        badge: `الشدة ${level}/١٠`,
-        percent: level * 10,
+        syms: symName,
+        at: `اليوم ${time}`, by: "محمد أحمد السيد", mine: false, feel: symFeeling,
+        text: trimmedNote || `الحالة العامة: ${symFeeling}`,
+        sev: `${level}/10`,
       },
       ...prev,
     ]);

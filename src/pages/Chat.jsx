@@ -8,6 +8,7 @@ export default function Chat() {
   const s = useCare();
   const [text, setText] = useState("");
   const end = useRef(null);
+  useEffect(()=>{const n=s.msgs.filter(m=>!m.me).length;if(n!==s.careRead)s.setCareRead(n);},[s.msgs.length,s.careRead]);
   useEffect(() => { end.current?.scrollIntoView({ block: "nearest" }); }, [s.msgs.length]);
   const send = () => { if (!text.trim()) return; s.send(text.trim(), false); setText(""); };
   return <section className="oc-doctor-chat" aria-label="محادثة الطبيب">

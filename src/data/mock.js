@@ -5,7 +5,7 @@ export const doc = "د. أحمد حسن الشافعي";
 
 export const statusMap = {
   confirmed: ["تم التأكيد", "green"], pending: ["بانتظار التأكيد", "blue"], followup: ["تحتاج متابعة", "amber"],
-  scheduled: ["مؤكد", "green"], awaiting: ["بانتظار موافقة الطبيب", "blue"],
+  cancelled: ["ملغى", "gray"], scheduled: ["مؤكد", "green"], awaiting: ["بانتظار موافقة الطبيب", "blue"],
 };
 
 export const initialRows = [
@@ -24,7 +24,7 @@ export const initialNotes = [
   { at: "١٠ نوفمبر، ٨:٤٠ م", feel: "عادي", sev: "4/10", syms: "غثيان، فقدان شهية", text: "غثيان خفيف بعد الوجبة.", by: pt.name, mine: false },
 ];
 
-export const categories = ["نتائج التحاليل", "الأشعة", "الوصفات الطبية", "التقارير الطبية"];
+export const categories = ["نتائج التحاليل", "الأشعة", "الوصفات الطبية", "التقارير الطبية", "ملفات مرفوعة"];
 export const initialFiles = [
   { name: "تحليل صورة دم كاملة CBC.pdf", cat: "نتائج التحاليل", date: "١٠ نوفمبر ٢٠٢٦", by: doc },
   { name: "تقرير أشعة مقطعية.pdf", cat: "الأشعة", date: "٨ نوفمبر ٢٠٢٦", by: me.name },

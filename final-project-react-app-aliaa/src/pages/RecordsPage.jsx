@@ -1,3 +1,4 @@
+import { useDemoData, seeds } from "../shared/store.js";
 import { useEffect, useRef, useState } from "react";
 import EmergencyNotice from "../components/EmergencyNotice";
 import PageHeader from "../components/PageHeader";
@@ -35,7 +36,9 @@ export default function RecordsPage() {
   useDocumentTitle("السجلات الطبية | OncoCare");
   const toast = useToast();
 
-  const [files, setFiles] = useState(initialFiles);
+  const [sharedFiles, setFiles] = useDemoData("files", seeds.files);
+  const [reviewed] = useDemoData("reviewed", []);
+  const files = sharedFiles.map(f=>({...f,category:f.cat,meta:`${f.date} · ${f.by}${(reviewed.includes(f.id)||reviewed.includes(f.name))?" · تمت المراجعة التجريبية":""}`}));
   const [search, setSearch] = useState("");
   const [category, setCategory] = useState("الكل");
   const [previewFile, setPreviewFile] = useState(null);
@@ -76,8 +79,8 @@ export default function RecordsPage() {
       {
         id: Date.now(),
         name: file.name,
-        category: "ملفات مرفوعة",
-        meta: `${today} · أُضيف بواسطة محمد أحمد السيد`,
+        cat: "ملفات مرفوعة",
+        date: today, by: "محمد أحمد السيد",
       },
       ...prev,
     ]);
@@ -87,6 +90,7 @@ export default function RecordsPage() {
   };
 
   const handleDelete = (id) => {
+    if (!window.confirm("حذف السجل التجريبي من الواجهات المشتركة؟")) return;
     setFiles((prev) => prev.filter((item) => item.id !== id));
     toast("تم حذف الملف من النموذج التجريبي");
   };
